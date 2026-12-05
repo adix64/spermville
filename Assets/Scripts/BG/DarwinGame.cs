@@ -41,11 +41,13 @@ public partial class DarwinGame : BGGame
     SpriteRenderer haloSr;
     B player; readonly List<B> npcs = new List<B>(); readonly List<Transform> food = new List<Transform>(); readonly List<Color> foodCol = new List<Color>();
     GameObject npcTemplate; Material foodMat; Camera cam; MaterialPropertyBlock mpb; Color playerColor;
-    bool playing, choosing; int gen, eaten, foodEaten, spikesLeft, gen1EatenAtEnd; float genT, genLen, targetSize, startSize, dashCd, dashT, camH;
+    bool playing, choosing; int gen, eaten, foodEaten, spikesLeft, gen1EatenAtEnd; float genT, genLen, targetSize, startSize, dashCd, dashT, camH, ecologyViewHeight;
     int worldEpoch;
     static bool classicFixtureSeedApplied;
     TextMeshProUGUI genLabel, sizeLabel, scoreT, coinsT; Image growBar, timeBar; Button dashBtn; RectTransform cardLayer;
     Vector2 origin; bool drag; Vector3 inputDir;
+    readonly MovementPointer movementPointer = new MovementPointer();
+    FingerAwareFollow fingerCamera;
     float runAge; int worldSeed; B tutorialPredator; float avoidStartDistance;
     bool evolutionCommitted, lineageMilestonePending;
     float pressureClock;
@@ -113,6 +115,12 @@ public partial class DarwinGame : BGGame
         foreach (var s in FindObjectsByType<Spawner>(FindObjectsSortMode.None)) s.enabled = false;
         var cf = FindAnyObjectByType<CameraFollow>(); if (cf) cf.enabled = false;
         cam = Camera.main; cam.gameObject.AddComponent<BGShake>(); camH = cam.transform.position.y;
+        ecologyViewHeight = camH;
+        fingerCamera = cam.gameObject.AddComponent<FingerAwareFollow>();
+        fingerCamera.Target = player.t;
+        fingerCamera.BaseOffset = new Vector3(0, camH, 0);
+        fingerCamera.DeformationBounds = () => player.visual.CameraBounds;
+        fingerCamera.ResetFollow(false);
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = new Color(.006f, .014f, .035f);
         // The legacy opaque ground was above every procedural layer and hid them completely.
@@ -169,7 +177,11 @@ public partial class DarwinGame : BGGame
         player.size = startSize = pSize; player.t.position = new Vector3(0, player.t.position.y, 0); player.vel = Vector3.zero;
         player.alive = true; bloomActive = false; cystT = 0; graceT = 4f;
         cam.transform.position = new Vector3(0, camH, 0);
+        ecologyViewHeight = camH;
         player.t.localScale = Vector3.one * pSize; player.visual.ResetMotion();
+        // Fit only the fresh size and freshly reset connected membrane controls;
+        // a prior long-tail/teleport pose must not reserve the new run's zoom.
+        ResetPlayerCamera();
         for (int i = 0; i < npcs.Count; i++)
         {
             var n = npcs[i]; Respawn(n, true);
@@ -192,7 +204,7 @@ public partial class DarwinGame : BGGame
         }
         for (int i = 0; i < food.Count; i++) RespawnFood(i, true);
     }
-    Vector2 ViewHalf => cam.orthographic ? new Vector2(cam.orthographicSize * cam.aspect, cam.orthographicSize) : new Vector2(cam.aspect, 1f) * Mathf.Max(5f, cam.transform.position.y - player.t.position.y) * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * .5f);
+    Vector2 ViewHalf => cam.orthographic ? new Vector2(cam.orthographicSize * cam.aspect, cam.orthographicSize) : new Vector2(cam.aspect, 1f) * Mathf.Max(5f, ecologyViewHeight - player.t.position.y) * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * .5f);
     float ViewRadius => ViewHalf.y;
     void Respawn(B n, bool anywhere)
     {
@@ -246,12 +258,14 @@ public partial class DarwinGame : BGGame
     }
     public override void StartRun()
     {
+        movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero);
+        ecologyViewHeight = camH;
         worldEpoch++;
         foreach (var m in muts) m.lv = 0;
         eaten = foodEaten = 0; dashCd = dashT = runAge = 0; drag = false; inputDir = Vector3.zero; motionMode = null;
         lineageMilestonePending = evolutionCommitted = false;
         gen = 1; lineageScale = 1; hunterTells = hunterLunges = bloomCollected = encounterMask = bloomSerial = 0;
-        if (StartSeededEcology()) return;
+        if (StartSeededEcology()) { ResetPlayerCamera(); return; }
         // Stabilize the ordinary tutorial fixture without changing Classic or its retry.
         if (!classicFixtureSeedApplied && BGAutoTest.Started && BG.HasArg("-bgautotest") && BG.HasArg("-darwinclassicseed"))
         {
@@ -275,7 +289,7 @@ public partial class DarwinGame : BGGame
     }
     void StartGen(int g)
     {
-        if (g > 1) RecenterGeneration();
+        if (g > 1) { RecenterGeneration(); ecologyViewHeight = camH; ResetPlayerCamera(); }
         gen = g; evolutionCommitted = false; startSize = player.size;
         targetSize = player.size * (seededEcology == null
             ? BGRemote.F("darwin_growth_per_gen", 1.6f) + Mathf.Min(.2f, Mathf.Max(0, g - 1) * .02f)
@@ -301,6 +315,7 @@ public partial class DarwinGame : BGGame
     void ClearNear(float r) { foreach (var n in npcs) if (n.size > player.size && (n.t.position - player.t.position).magnitude < r * player.size) Respawn(n, false); }
     public override void CleanupRun()
     {
+        movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero);
         bool wasSeeded = seededEcology != null;
         ClearSeededEcology();
         worldEpoch++; playing = false; choosing = false; Time.timeScale = 1;
@@ -312,6 +327,7 @@ public partial class DarwinGame : BGGame
     public override string ResultsExtra() => BGLoc.F("dar_results", "Generation {0}  •  Blobs eaten {1}  •  Size {2}", gen, eaten, (player.size * lineageScale).ToString("0.0"));
     public override void SetPaused(bool p)
     {
+        movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero);
         // A pause must preserve the player's mutation choice.
         if (choosing && cardLayer) cardLayer.gameObject.SetActive(!p);
         if (seededResultLayer) seededResultLayer.gameObject.SetActive(!p);
@@ -407,9 +423,10 @@ public partial class DarwinGame : BGGame
             f.position = new Vector3(f.position.x, player.t.position.y, f.position.z);
         }
         if (haloSr) { haloSr.color = new Color(1, 1, 1, live ? 0.35f + 0.25f * Mathf.Sin(Time.time * 4f) : 0f); }
-        // camera
-        float h = camH * Mathf.Lerp(1f, 1f + (player.size - 1f) * 0.75f, 1f);
-        var cp = cam.transform.position; cam.transform.position = Vector3.Lerp(cp, new Vector3(player.t.position.x, h, player.t.position.z), dt * 4f);
+        // Spawn/capture scale keeps the former camera-height law on the exact
+        // gameplay tick clock. Rendered camera easing cannot alter the ecology.
+        float legacyHeight = camH * (1f + (player.size - 1f) * .75f);
+        ecologyViewHeight = Mathf.Lerp(ecologyViewHeight, legacyHeight, dt * 4f);
         if (microcosm)
         {
             microcosm.SetCurrent(currentDir, genAge, playing && gen >= 3 && (habitat == 2 || gen > 6 && habitat == 4));
@@ -427,7 +444,27 @@ public partial class DarwinGame : BGGame
     }
 
     // Instanced draws must be submitted on every rendered frame, including paused cards.
-    void LateUpdate() { RenderFood(); }
+    void LateUpdate()
+    {
+        // Camera follows rendered frames, independent of fixed ecology catch-up.
+        // Preserve the original growth zoom and all ecology positions/timing.
+        float h = camH * (1f + (player.size - 1f) * .75f);
+        fingerCamera.BaseOffset = new Vector3(0, h - player.t.position.y, 0);
+        fingerCamera.BodyRadius = player.size * 1.15f;
+        fingerCamera.MotionAllowed = Time.timeScale > 0 && !choosing && BGShell.I && !BGShell.I.AnyModal &&
+            BGShell.I.Current != BGShell.State.Paused && BGShell.I.Current != BGShell.State.Recovery;
+        if (!fingerCamera.MotionAllowed) { movementPointer.Clear(); drag = false; fingerCamera.SetPointer(false, Vector2.zero); }
+        RenderFood();
+    }
+    void ResetPlayerCamera()
+    {
+        movementPointer.Clear();
+        // Reset against the new actor scale and its new desired height. Keeping
+        // the prior generation's offset would retain its zoom even with new bounds.
+        fingerCamera.BaseOffset = new Vector3(0, camH * (1f + (player.size - 1f) * .75f) - player.t.position.y, 0);
+        fingerCamera.BodyRadius = player.size * 1.15f;
+        fingerCamera.ResetFollow(false);
+    }
 
     // ============================================================ TUTORIAL
     void UpdateTutorial(float dt)
@@ -726,21 +763,20 @@ public partial class DarwinGame : BGGame
     // ============================================================ INPUT + HUD
     void ReadInput(float dt)
     {
-        if (botActive) { inputDir = botDir; return; }
+        if (botActive) { movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero); inputDir = botDir; return; }
         var k = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
         if (Input.GetKeyDown(KeyCode.Space)) Dash();
-        if (k.sqrMagnitude > 0.01f) { inputDir = k.normalized; return; }
-        Vector2 p; bool down, began;
-        if (Input.touchCount > 0) { var t = Input.GetTouch(0); p = t.position; began = t.phase == TouchPhase.Began; down = t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled; if (Input.touchCount > 1 && Input.GetTouch(1).phase == TouchPhase.Began) Dash(); }
-        else { p = Input.mousePosition; began = Input.GetMouseButtonDown(0); down = Input.GetMouseButton(0); }
-        if (BGShell.I.AnyModal) { drag = false; inputDir = Vector3.zero; return; }
-        if (began)
+        if (k.sqrMagnitude > 0.01f) { movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero); inputDir = k.normalized; return; }
+        if (BGShell.I.AnyModal) { movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero); drag = false; inputDir = Vector3.zero; return; }
+        movementPointer.Read();
+        if (movementPointer.SecondaryBeganCount > 0) Dash();
+        var p = movementPointer.Position;
+        if (movementPointer.Began)
         {
-            bool overUi = EventSystem.current && (Input.touchCount > 0 ? EventSystem.current.IsPointerOverGameObject(Input.GetTouch(0).fingerId) : EventSystem.current.IsPointerOverGameObject());
-            if (overUi) { drag = false; inputDir = Vector3.zero; return; }
             origin = p; drag = true;
         }
-        if (!down) { drag = false; inputDir = Vector3.Lerp(inputDir, Vector3.zero, dt * 2f); return; }
+        fingerCamera.SetPointer(movementPointer.Active && drag, p);
+        if (!movementPointer.Active) { drag = false; inputDir = Vector3.Lerp(inputDir, Vector3.zero, dt * 2f); return; }
         if (!drag) return;
         var v = p - origin; float max = Screen.height * 0.07f; if (v.magnitude > max) origin = p - v.normalized * max;
         if (v.magnitude > Screen.height * 0.01f) inputDir = new Vector3(v.x, 0, v.y).normalized * Mathf.Clamp01(v.magnitude / max * 1.4f);

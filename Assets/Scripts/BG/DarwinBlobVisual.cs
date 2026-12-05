@@ -35,6 +35,48 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     Vector2 eyeGaze;
     Color color = Color.white;
     readonly Vector3 bodyScale = new Vector3(1.55f, .94f, 1.62f);
+    Bounds cameraMeshBounds = new Bounds(Vector3.zero, Vector3.one);
+
+    /// Tight conservative envelope of the actual jelly shader, including its
+    /// connected flagellum. Renderer.localBounds is deliberately padded for GPU
+    /// deformation/culling and must not dictate microscope framing.
+    public Bounds CameraBounds
+    {
+        get
+        {
+            if (!bodyT || !body || !body.enabled || !gameObject.activeInHierarchy)
+                return new Bounds(transform.position, Vector3.zero);
+            var local = cameraMeshBounds;
+            // Shader normal ripple <= .04; rear swim stretch <= .12 and x
+            // multiplier <= 1.022. This encloses the undeformed head portion.
+            local.Expand(new Vector3(.11f, .08f, .32f));
+            var result = TransformBounds(bodyT, local);
+            // A cubic Bezier is inside the convex hull of its controls. The
+            // shader's side offset <= (mesh half-width + .04)*1.022 + .111,
+            // including the full travelling tail wave at maximum swim speed.
+            float radius = (Mathf.Max(Mathf.Abs(cameraMeshBounds.min.x), Mathf.Abs(cameraMeshBounds.max.x)) + .04f) * 1.022f + .111f;
+            float vertical = Mathf.Max(Mathf.Abs(cameraMeshBounds.min.y), Mathf.Abs(cameraMeshBounds.max.y)) + .04f;
+            var hull = new Bounds(bodyT.TransformPoint(new Vector3(0, 0, -.18f)), Vector3.zero);
+            hull.Encapsulate(tailWorld1); hull.Encapsulate(tailWorld2); hull.Encapsulate(tailWorld3);
+            var x = bodyT.TransformVector(Vector3.right * radius);
+            var y = bodyT.TransformVector(Vector3.up * vertical);
+            var z = bodyT.TransformVector(Vector3.forward * radius);
+            hull.Expand(new Vector3(Mathf.Abs(x.x) + Mathf.Abs(y.x) + Mathf.Abs(z.x),
+                Mathf.Abs(x.y) + Mathf.Abs(y.y) + Mathf.Abs(z.y), Mathf.Abs(x.z) + Mathf.Abs(y.z) + Mathf.Abs(z.z)) * 2f);
+            result.Encapsulate(hull);
+            // The authored face mesh bounds already enclose all gaze/blink/gulp
+            // shader positions, unlike the membrane's intentionally broad box.
+            if (face && face.enabled && face.gameObject.activeInHierarchy) result.Encapsulate(face.bounds);
+            return result;
+        }
+    }
+    static Bounds TransformBounds(Transform owner, Bounds local)
+    {
+        var result = new Bounds(owner.TransformPoint(local.center), Vector3.zero);
+        for (int i = 0; i < 8; i++) result.Encapsulate(owner.TransformPoint(local.center + Vector3.Scale(local.extents,
+            new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1))));
+        return result;
+    }
 
     public Vector3 DiagnosticGazeDirection => gazeWorld;
     public int DiagnosticBlinkCount => blinkCount;
@@ -86,6 +128,8 @@ public sealed class DarwinBlobVisual : MonoBehaviour
         if (v.bodyT)
         {
             v.body = v.bodyT.GetComponent<Renderer>(); v.body.sharedMaterial = jelly;
+            var filter = v.bodyT.GetComponent<MeshFilter>();
+            if (filter && filter.sharedMesh) v.cameraMeshBounds = filter.sharedMesh.bounds;
             v.bodyT.localRotation = Quaternion.identity; v.bodyT.localPosition = new Vector3(0, .04f, 0); v.bodyT.localScale = v.bodyScale;
             v.body.shadowCastingMode = ShadowCastingMode.Off; v.body.receiveShadows = false;
             v.body.localBounds = new Bounds(new Vector3(0, 0, -1.2f), new Vector3(10, 3, 10));
