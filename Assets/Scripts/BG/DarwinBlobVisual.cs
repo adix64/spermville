@@ -11,12 +11,15 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     const int HistoryCount = 24;
     const float HistoryStep = 1f / 30f;
     static Material jelly, faceMaterial, wake;
-    static Mesh faceMesh;
+    static Mesh faceMesh, membraneMesh;
     static int users;
     static readonly int ColorId = Shader.PropertyToID("_Color"), PhaseId = Shader.PropertyToID("_Phase"), SpeedId = Shader.PropertyToID("_Speed"), GulpId = Shader.PropertyToID("_Gulp");
     static readonly int GazeId = Shader.PropertyToID("_Gaze"), BlinkId = Shader.PropertyToID("_Blink"), StyleId = Shader.PropertyToID("_Style");
     static readonly int Tail1Id = Shader.PropertyToID("_Tail1"), Tail2Id = Shader.PropertyToID("_Tail2"), Tail3Id = Shader.PropertyToID("_Tail3");
+    static readonly int ContactId = Shader.PropertyToID("_Contact"), EngulfId = Shader.PropertyToID("_Engulf"), EnvelopId = Shader.PropertyToID("_Envelop");
     Renderer body, face;
+    Material playerMaterial;
+    bool playerAppearance;
     Transform bodyT;
     TrailRenderer trail;
     MaterialPropertyBlock block;
@@ -33,6 +36,8 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     Vector3 velocity, gazeWorld = Vector3.forward, gazeWanted = Vector3.forward, attentionTarget, idleGaze, tailTip;
     Vector3 tailWorld1, tailWorld2, tailWorld3;
     Vector2 eyeGaze;
+    Vector3 contactDirection, engulfPosition;
+    float contactStrength, engulfRadius, envelop;
     Color color = Color.white;
     readonly Vector3 bodyScale = new Vector3(1.55f, .94f, 1.62f);
     Bounds cameraMeshBounds = new Bounds(Vector3.zero, Vector3.one);
@@ -49,7 +54,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
             var local = cameraMeshBounds;
             // Shader normal ripple <= .04; rear swim stretch <= .12 and x
             // multiplier <= 1.022. This encloses the undeformed head portion.
-            local.Expand(new Vector3(.11f, .08f, .32f));
+            local.Expand(new Vector3(.3f, .25f, .4f));
             var result = TransformBounds(bodyT, local);
             // A cubic Bezier is inside the convex hull of its controls. The
             // shader's side offset <= (mesh half-width + .04)*1.022 + .111,
@@ -64,6 +69,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
             hull.Expand(new Vector3(Mathf.Abs(x.x) + Mathf.Abs(y.x) + Mathf.Abs(z.x),
                 Mathf.Abs(x.y) + Mathf.Abs(y.y) + Mathf.Abs(z.y), Mathf.Abs(x.z) + Mathf.Abs(y.z) + Mathf.Abs(z.z)) * 2f);
             result.Encapsulate(hull);
+            if (envelop > .01f) result.Encapsulate(new Bounds(engulfPosition, Vector3.one * engulfRadius * 2f));
             // The authored face mesh bounds already enclose all gaze/blink/gulp
             // shader positions, unlike the membrane's intentionally broad box.
             if (face && face.enabled && face.gameObject.activeInHierarchy) result.Encapsulate(face.bounds);
@@ -93,6 +99,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
         faceMaterial = MakeMaterial("DarwinFace", "Darwin shared expressive faces");
         wake = BGShaders.Unlit(null, Color.white); wake.name = "Sparse microscopic slipstream"; wake.renderQueue = 1985;
         faceMesh = BuildFace();
+        membraneMesh = BuildMembrane();
     }
 
     static Material MakeMaterial(string resource, string materialName)
@@ -129,12 +136,12 @@ public sealed class DarwinBlobVisual : MonoBehaviour
         {
             v.body = v.bodyT.GetComponent<Renderer>(); v.body.sharedMaterial = jelly;
             var filter = v.bodyT.GetComponent<MeshFilter>();
-            if (filter && filter.sharedMesh) v.cameraMeshBounds = filter.sharedMesh.bounds;
+            if (filter) { filter.sharedMesh = membraneMesh; v.cameraMeshBounds = membraneMesh.bounds; }
             v.bodyT.localRotation = Quaternion.identity; v.bodyT.localPosition = new Vector3(0, .04f, 0); v.bodyT.localScale = v.bodyScale;
             v.body.shadowCastingMode = ShadowCastingMode.Off; v.body.receiveShadows = false;
             v.body.localBounds = new Bounds(new Vector3(0, 0, -1.2f), new Vector3(10, 3, 10));
         }
-        v.face = v.AddMesh("Living eyes and mouth", faceMesh, faceMaterial);
+        v.face = v.AddMesh("Expressive eyes and eyelids", faceMesh, faceMaterial);
         var wt = new GameObject("Rear wake").transform; wt.SetParent(root, false); wt.localPosition = new Vector3(0, -.27f, -.8f);
         v.trail = wt.gameObject.AddComponent<TrailRenderer>(); v.trail.sharedMaterial = wake;
         v.trail.time = .42f; v.trail.minVertexDistance = .13f; v.trail.widthCurve = AnimationCurve.EaseInOut(0, .19f, 1, 0);
@@ -160,10 +167,26 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     public void State(Vector3 movement, float bodySize, Color tint, float danger = 0)
     {
         velocity = movement; speed = Mathf.Clamp01(movement.magnitude / Mathf.Max(2f, 4.5f * Mathf.Sqrt(bodySize))); size = bodySize; mood = danger;
+        if (playerAppearance) tint = Color.white;
         if (color != tint) { color = tint; SetWakeColor(); }
         if (!trail) return;
         trail.widthMultiplier = bodySize;
         trail.emitting = movement.sqrMagnitude > 1.6f && gameObject.activeInHierarchy;
+    }
+
+    public void SetPlayerAppearance()
+    {
+        playerAppearance = true;
+        if (!playerMaterial)
+        {
+            // A dedicated material also supplies a white fallback on mobile when
+            // instanced colors/property blocks are unavailable or replaced.
+            playerMaterial = new Material(jelly) { name = "Player permanent pearl white", enableInstancing = false };
+            playerMaterial.SetColor(ColorId, Color.white);
+            playerMaterial.SetFloat("_PlayerPearl", 1f);
+        }
+        body.sharedMaterial = playerMaterial;
+        color = Color.white; SetWakeColor();
     }
 
     void SetWakeColor()
@@ -192,14 +215,25 @@ public sealed class DarwinBlobVisual : MonoBehaviour
         swallowAge = 0; swallowStrength = strength;
     }
 
+    public void Contact(Vector3 direction, float strength)
+    {
+        if (strength < contactStrength) return;
+        contactDirection = direction; contactStrength = strength;
+    }
+
+    public void Engulf(Vector3 position, float diameter, float amount)
+    {
+        engulfPosition = position; engulfRadius = diameter * .81f; envelop = amount;
+    }
+
     public void ResetMotion()
     {
-        swallowAge = 10; historyAge = 0; historyHead = 0; historySamples = 0; historyInitialized = true;
+        swallowAge = 10; envelop = contactStrength = 0; historyAge = 0; historyHead = 0; historySamples = 0; historyInitialized = true;
         Vector3 anchor = transform.TransformPoint(new Vector3(0, .015f, -.65f));
         for (int i = 0; i < HistoryCount; i++) { rearHistory[i] = anchor; headingHistory[i] = transform.forward; }
-        tailWorld1 = transform.TransformPoint(new Vector3(0, .015f, -1.25f));
-        tailWorld2 = transform.TransformPoint(new Vector3(0, .015f, -2.5f));
-        tailWorld3 = transform.TransformPoint(new Vector3(0, .015f, -3.9f));
+        tailWorld1 = transform.TransformPoint(new Vector3(0, .015f, -1.05f));
+        tailWorld2 = transform.TransformPoint(new Vector3(0, .015f, -1.8f));
+        tailWorld3 = transform.TransformPoint(new Vector3(0, .015f, -2.7f));
         tailTip = tailWorld3;
         gazeWorld = transform.forward; eyeGaze = Vector2.zero; ClearAttention();
         if (trail) { trail.Clear(); trail.emitting = false; }
@@ -208,24 +242,35 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     void LateUpdate()
     {
         if (!bodyT || !body || Mathf.Abs(transform.lossyScale.x) < .01f) return;
+        if (playerAppearance)
+        {
+            color = Color.white;
+            if (body.sharedMaterial != playerMaterial) body.sharedMaterial = playerMaterial;
+        }
         float dt = Mathf.Min(Time.deltaTime, .1f); if (dt <= 0) return;
         clock += dt; swallowAge += dt; attentionAge += dt;
-        float gulp = swallowAge < .66f ? Mathf.Sin(swallowAge / .66f * Mathf.PI) * swallowStrength : 0;
+        float gulp = swallowAge < .9f ? Mathf.Sin(swallowAge / .9f * Mathf.PI) * swallowStrength : 0;
         float recoil = swallowAge < .66f ? Mathf.Sin(swallowAge / .66f * Mathf.PI * 3f) * (1f - swallowAge / .66f) * swallowStrength : 0;
-        float breathe = Mathf.Sin(clock * 2.1f + phase) * .018f;
+        float breathe = Mathf.Sin(clock * 2.1f + phase) * .045f;
         float elongate = style == 2 ? .09f : style == 3 ? .055f : 0;
-        bodyT.localScale = Vector3.Scale(bodyScale, new Vector3(1f + gulp * .15f + recoil * .07f + breathe - elongate, 1f + gulp * .27f, 1f - gulp * .09f - recoil * .045f - breathe + elongate));
+        bodyT.localScale = Vector3.Scale(bodyScale, new Vector3(1f + gulp * .09f + recoil * .04f + breathe - elongate - speed * .065f, 1f + gulp * .22f - breathe * .5f, 1f - gulp * .05f - breathe + elongate + speed * .09f));
+        contactStrength *= Mathf.Exp(-dt * 9f);
         UpdateAttention(dt); UpdateBlink(); UpdateHistory(dt);
-        block.Clear(); block.SetFloat(PhaseId, phase); block.SetFloat(GulpId, gulp);
+        block.Clear(); block.SetFloat(PhaseId, phase); block.SetFloat(GulpId, gulp); block.SetColor(ColorId, color);
         block.SetVector(GazeId, new Vector4(eyeGaze.x, eyeGaze.y, saccade, mood)); block.SetFloat(BlinkId, blink);
         face.SetPropertyBlock(block);
         // History targets alone retain old headings, but clipping those targets in the current
         // body frame can jump when the root turns abruptly. Carry the actual curve controls
         // through world space with progressively softer response toward the tip instead.
-        Vector3 p1 = SmoothTailControl(ref tailWorld1, HistoryControl(.12f, .62f, 1.3f), 1.3f, 23f, dt);
-        Vector3 p2 = SmoothTailControl(ref tailWorld2, HistoryControl(.30f, 1.65f, 2.8f), 2.8f, 17f, dt);
-        Vector3 p3 = SmoothTailControl(ref tailWorld3, HistoryControl(.58f, 2.65f, 4.6f), 4.6f, 12f, dt);
+        Vector3 p1 = SmoothTailControl(ref tailWorld1, HistoryControl(.10f, .42f, .9f), .9f, 23f, dt);
+        Vector3 p2 = SmoothTailControl(ref tailWorld2, HistoryControl(.23f, 1.05f, 1.9f), 1.9f, 17f, dt);
+        Vector3 p3 = SmoothTailControl(ref tailWorld3, HistoryControl(.40f, 1.9f, 3f), 3f, 12f, dt);
         block.Clear(); block.SetColor(ColorId, color); block.SetFloat(PhaseId, phase); block.SetFloat(SpeedId, speed); block.SetFloat(GulpId, gulp);
+        Vector3 contact = bodyT.InverseTransformDirection(contactDirection);
+        block.SetVector(ContactId, new Vector4(contact.x, contact.y, contact.z, contactStrength));
+        Vector3 engulf = bodyT.InverseTransformPoint(engulfPosition);
+        block.SetVector(EngulfId, new Vector4(engulf.x, engulf.y, engulf.z, engulfRadius / Mathf.Max(.01f, size * 1.6f)));
+        block.SetFloat(EnvelopId, envelop);
         // Body controls are expressed in its own scaled frame, matching the owner's mesh.
         block.SetVector(Tail1Id, bodyT.InverseTransformPoint(transform.TransformPoint(p1)));
         block.SetVector(Tail2Id, bodyT.InverseTransformPoint(transform.TransformPoint(p2)));
@@ -313,21 +358,22 @@ public sealed class DarwinBlobVisual : MonoBehaviour
 
     void OnDestroy()
     {
+        if (playerMaterial) Destroy(playerMaterial);
         if (!registered) return; registered = false;
         users = Mathf.Max(0, users - 1); if (users != 0) return;
-        Destroy(jelly); Destroy(faceMaterial); Destroy(wake); Destroy(faceMesh);
-        jelly = faceMaterial = wake = null; faceMesh = null;
+        Destroy(jelly); Destroy(faceMaterial); Destroy(wake); Destroy(faceMesh); Destroy(membraneMesh);
+        jelly = faceMaterial = wake = null; faceMesh = membraneMesh = null;
     }
 
     static Mesh BuildFace()
     {
-        // Seven ellipsoids use one shared mesh/material/draw, with part IDs in UVs.
-        const int lon = 10, lat = 6, parts = 7, verticesPerPart = (lon + 1) * (lat + 1);
+        // Sclera, pupil, glint and upper lid for each eye. There is no mouth geometry.
+        const int lon = 20, lat = 12, parts = 8, verticesPerPart = (lon + 1) * (lat + 1);
         var vertices = new Vector3[verticesPerPart * parts]; var normals = new Vector3[vertices.Length]; var uv = new Vector2[vertices.Length];
         var triangles = new int[lon * lat * 6 * parts]; int ti = 0;
         for (int part = 0; part < parts; part++)
         {
-            int type = part == 6 ? 3 : part % 3; float side = part < 3 ? -1 : 1;
+            int type = part % 4; float side = part < 4 ? -1 : 1;
             for (int row = 0; row <= lat; row++)
             for (int col = 0; col <= lon; col++)
             {
@@ -341,8 +387,34 @@ public sealed class DarwinBlobVisual : MonoBehaviour
                 triangles[ti++] = k + 1; triangles[ti++] = next + 1; triangles[ti++] = next;
             }
         }
-        var mesh = new Mesh { name = "Shared eyes, pupils, glints and mouth (539 vertices)" };
+        var mesh = new Mesh { name = "Smooth paired eyes, pupils, glints and expressive lids" };
         mesh.vertices = vertices; mesh.normals = normals; mesh.uv = uv; mesh.triangles = triangles;
-        mesh.bounds = new Bounds(new Vector3(0, .45f, .25f), new Vector3(1.2f, .5f, 1)); mesh.UploadMeshData(true); return mesh;
+        mesh.bounds = new Bounds(new Vector3(0, .45f, .25f), new Vector3(1.4f, .65f, 1)); mesh.UploadMeshData(true); return mesh;
+    }
+
+    static Mesh BuildMembrane()
+    {
+        // Uniform rings along the tail axis give the whole continuous skin enough
+        // vertices for round silhouettes, contact dents and broad engulfing lobes.
+        const int rings = 80, sides = 48;
+        var vertices = new Vector3[(rings + 1) * (sides + 1)];
+        var normals = new Vector3[vertices.Length];
+        var triangles = new int[rings * sides * 6]; int t = 0;
+        for (int row = 0; row <= rings; row++)
+        for (int col = 0; col <= sides; col++)
+        {
+            float z = .5f - (float)row / rings;
+            float r = Mathf.Sqrt(Mathf.Max(0, .25f - z * z)), angle = col * Mathf.PI * 2 / sides;
+            int i = row * (sides + 1) + col;
+            vertices[i] = new Vector3(Mathf.Cos(angle) * r, Mathf.Sin(angle) * r, z);
+            normals[i] = vertices[i].normalized;
+            if (row == rings || col == sides) continue;
+            int next = i + sides + 1;
+            triangles[t++] = i; triangles[t++] = next; triangles[t++] = i + 1;
+            triangles[t++] = i + 1; triangles[t++] = next; triangles[t++] = next + 1;
+        }
+        var mesh = new Mesh { name = "Continuous organic membrane (3969 vertices)" };
+        mesh.vertices = vertices; mesh.normals = normals; mesh.triangles = triangles;
+        mesh.RecalculateBounds(); mesh.UploadMeshData(true); return mesh;
     }
 }

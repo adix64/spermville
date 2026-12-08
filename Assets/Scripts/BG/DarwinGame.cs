@@ -22,7 +22,7 @@ public partial class DarwinGame : BGGame
         public Transform t; public float size; public Vector3 vel, wander; public float wanderT;
         public Renderer body; public TrailRenderer trail; public DarwinBlobVisual visual;
         public bool alive, formidable; public Color col; public float fleeDur, fleeRest;
-        public B swallowedBy; public Vector3 biteStart; public float biteAge, biteSize;
+        public B swallowedBy, engulfMeal; public Vector3 biteStart; public float biteAge, biteSize;
         public int id, species, huntState; public float brainT, stateT;
         public Vector3 desired, strikeDir; public float swimMult;
     }
@@ -30,7 +30,7 @@ public partial class DarwinGame : BGGame
     readonly List<Mut> muts = new List<Mut>
     {
         new Mut { id = "flagella", icon = "arrow", name = "Flagella", desc = "+15% swim speed", max = 4 },
-        new Mut { id = "mouth", icon = "circle", name = "Big Mouth", desc = "Eat blobs closer to your size", max = 3 },
+        new Mut { id = "mouth", icon = "circle", name = "Engulfing", desc = "Absorb blobs closer to your size", max = 3 },
         new Mut { id = "spikes", icon = "star", name = "Spikes", desc = "Survive one bite per generation", max = 2 },
         new Mut { id = "dash", icon = "bolt", name = "Jet Dash", desc = "Tap to dash (shorter cooldown per level)", max = 3 },
         new Mut { id = "metab", icon = "heart", name = "Metabolism", desc = "+30% growth from food", max = 3 },
@@ -111,7 +111,7 @@ public partial class DarwinGame : BGGame
         var pc = FindAnyObjectByType<PlayerControl>(); pc.enabled = false;
         foreach (var r in pc.GetComponentsInChildren<Rigidbody>()) { r.isKinematic = true; }
         foreach (var c in pc.GetComponentsInChildren<Collider>()) c.enabled = false;
-        player = MakeB(pc.transform, 1f); playerColor = new Color(0.45f, 0.95f, 0.55f);
+        player = MakeB(pc.transform, 1f); player.visual.SetPlayerAppearance(); playerColor = Color.white;
         foreach (var s in FindObjectsByType<Spawner>(FindObjectsSortMode.None)) s.enabled = false;
         var cf = FindAnyObjectByType<CameraFollow>(); if (cf) cf.enabled = false;
         cam = Camera.main; cam.gameObject.AddComponent<BGShake>(); camH = cam.transform.position.y;
@@ -163,7 +163,7 @@ public partial class DarwinGame : BGGame
     }
     void ApplyCosmetics()
     {
-        foreach (var it in BG.Config.shop) if (it.id == BGShell.Equipped("species")) playerColor = BG.Col(it.color);
+        playerColor = Color.white;
         Tint(player, playerColor);
     }
     public override void OnCosmeticChanged(string slot, string itemId) => ApplyCosmetics();
@@ -175,7 +175,7 @@ public partial class DarwinGame : BGGame
     void ResetWorld(float pSize)
     {
         player.size = startSize = pSize; player.t.position = new Vector3(0, player.t.position.y, 0); player.vel = Vector3.zero;
-        player.alive = true; bloomActive = false; cystT = 0; graceT = 4f;
+        player.alive = true; player.swallowedBy = player.engulfMeal = null; bloomActive = false; cystT = 0; graceT = 4f;
         cam.transform.position = new Vector3(0, camH, 0);
         ecologyViewHeight = camH;
         player.t.localScale = Vector3.one * pSize; player.visual.ResetMotion();
@@ -212,7 +212,7 @@ public partial class DarwinGame : BGGame
         float ang = URandom.value * Mathf.PI * 2; var half = ViewHalf;
         float dist = anywhere ? URandom.Range(.55f, 1.5f) : URandom.Range(1.18f, 1.5f);
         var p = player.t.position + new Vector3(Mathf.Cos(ang) * half.x, 0, Mathf.Sin(ang) * half.y) * dist;
-        n.t.position = p; n.alive = true; n.swallowedBy = null; n.t.gameObject.SetActive(true);
+        n.t.position = p; n.alive = true; n.swallowedBy = n.engulfMeal = null; n.t.gameObject.SetActive(true);
         // Prey is a stable ecosystem resource, not a multiplicative copy of the player's
         // current size. The old relative respawns fed an escalating growth/zoom loop.
         float ps = Mathf.Max(.8f, startSize); float roll = URandom.value;
@@ -348,7 +348,13 @@ public partial class DarwinGame : BGGame
     {
         if (!BGShell.I) return;
         float dt = Time.deltaTime;
-        if (seededEcology == null) { TickFrame(dt); return; }
+        if (seededEcology == null)
+        {
+            // Bounded motion steps prevent dashes and low-frame-rate contacts tunnelling.
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Min(dt, .1f) / (1f / 60f)));
+            for (int i = 0; i < steps; i++) TickFrame(Mathf.Min(dt, .1f) / steps);
+            return;
+        }
         if (lineageMilestonePending)
         {
             // Recover at the third choice boundary before any fourth-visit input or motion.
@@ -393,14 +399,14 @@ public partial class DarwinGame : BGGame
         }
         // player motion
         float spd = BaseSpeed(player.size) * (1 + 0.15f * Lv("flagella")) * (dashT > 0 ? 2.6f : 1f) * (live ? 1f : 0.5f);
-        player.vel = Vector3.Lerp(player.vel, inputDir * spd, 1f - Mathf.Exp(-dt * (6f + Lv("flagella"))));
+        player.vel = Vector3.Lerp(player.vel, inputDir * spd, 1f - Mathf.Exp(-dt * (10f + Lv("flagella"))));
         if (player.alive) Move(player, dt);
         Tint(player, playerColor);
         if (dashT > 0) dashT -= dt; if (dashCd > 0) dashCd -= dt;
         if (dashBtn) dashBtn.gameObject.SetActive(live && Lv("dash") > 0);
         TickCreatures(dt, live);
-        foodChainClock -= dt;
-        if (foodChainClock <= 0) { foodChainClock = .1f; NpcVsNpc(); }
+        NpcVsNpc();
+        SolveContacts();
         // food
         float mag = Lv("magnet");
         for (int i = 0; i < food.Count; i++)
@@ -425,7 +431,7 @@ public partial class DarwinGame : BGGame
         if (haloSr) { haloSr.color = new Color(1, 1, 1, live ? 0.35f + 0.25f * Mathf.Sin(Time.time * 4f) : 0f); }
         // Spawn/capture scale keeps the former camera-height law on the exact
         // gameplay tick clock. Rendered camera easing cannot alter the ecology.
-        float legacyHeight = camH * (1f + (player.size - 1f) * .75f);
+        float legacyHeight = GrowthViewHeight;
         ecologyViewHeight = Mathf.Lerp(ecologyViewHeight, legacyHeight, dt * 4f);
         if (microcosm)
         {
@@ -448,7 +454,7 @@ public partial class DarwinGame : BGGame
     {
         // Camera follows rendered frames, independent of fixed ecology catch-up.
         // Preserve the original growth zoom and all ecology positions/timing.
-        float h = camH * (1f + (player.size - 1f) * .75f);
+        float h = GrowthViewHeight;
         fingerCamera.BaseOffset = new Vector3(0, h - player.t.position.y, 0);
         fingerCamera.BodyRadius = player.size * 1.15f;
         fingerCamera.MotionAllowed = Time.timeScale > 0 && !choosing && BGShell.I && !BGShell.I.AnyModal &&
@@ -461,7 +467,7 @@ public partial class DarwinGame : BGGame
         movementPointer.Clear();
         // Reset against the new actor scale and its new desired height. Keeping
         // the prior generation's offset would retain its zoom even with new bounds.
-        fingerCamera.BaseOffset = new Vector3(0, camH * (1f + (player.size - 1f) * .75f) - player.t.position.y, 0);
+        fingerCamera.BaseOffset = new Vector3(0, GrowthViewHeight - player.t.position.y, 0);
         fingerCamera.BodyRadius = player.size * 1.15f;
         fingerCamera.ResetFollow(false);
     }
@@ -586,37 +592,47 @@ public partial class DarwinGame : BGGame
     float EatRatio(bool playerEats) => SpermvilleEcologyPlan.EatRatio(playerEats, playerEats ? Lv("mouth") : 0);
     // Microscope magnification resets every evolution. Bound the within-stage drag too,
     // including food-web giants, so extended play never produces nearly stationary blobs.
-    static float BaseSpeed(float s) => 4.2f / Mathf.Pow(Mathf.Clamp(s, .6f, 2.5f), .28f) + .6f;
+    float GrowthViewHeight => camH * Mathf.Pow(Mathf.Max(.6f, player.size), .72f);
+    static float BaseSpeed(float s) => SpermvilleEcologyPlan.BaseSpeed(s);
     void Move(B b, float dt)
     {
         b.t.position += b.vel * dt;
         if (playing && !choosing && BGShell.I.Current == BGShell.State.Playing)
             b.t.position += CurrentAt(b.t.position) * dt * (b == player ? 1f / (1f + .3f * Lv("flagella")) : .8f);
-        if (b.vel.sqrMagnitude > 0.01f) b.t.rotation = Quaternion.Slerp(b.t.rotation, Quaternion.LookRotation(b.vel.normalized), dt * 8f);
+        if (b.vel.sqrMagnitude > 0.01f) b.t.rotation = Quaternion.Slerp(b.t.rotation, Quaternion.LookRotation(b.vel.normalized), 1f - Mathf.Exp(-dt * 12f));
         b.t.localScale = Vector3.Lerp(b.t.localScale, Vector3.one * b.size, dt * 6f);
     }
     void Grow(B b, float area) { b.size = Mathf.Sqrt(b.size * b.size + area); }
     void Swallow(B eater, B meal)
     {
-        meal.alive = false; meal.swallowedBy = eater; meal.biteStart = meal.t.position;
+        meal.alive = false; meal.swallowedBy = eater; eater.engulfMeal = meal;
+        meal.biteStart = eater.t.InverseTransformPoint(meal.t.position);
         meal.biteSize = meal.t.localScale.x; meal.biteAge = 0;
         meal.visual.ResetMotion(); eater.visual.Swallow();
     }
     void UpdateSwallow(B meal, float dt)
     {
         meal.biteAge += dt;
-        float k = Mathf.Clamp01(meal.biteAge / .38f);
+        float k = Mathf.Clamp01(meal.biteAge / .9f);
         var eater = meal.swallowedBy;
-        var mouth = eater.t.position + eater.t.forward * eater.size * .42f + Vector3.up * .12f;
-        meal.t.position = Vector3.Lerp(meal.biteStart, mouth, k * k);
-        meal.t.localScale = Vector3.one * meal.biteSize * (1f - k);
-        if (k >= 1f) Respawn(meal, false);
+        // First the membrane reaches around the intact prey; then the enclosed prey
+        // moves into the body and dissolves. No face opening or detached effect.
+        float absorb = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.32f, 1f, k));
+        meal.t.position = eater.t.TransformPoint(meal.biteStart * (1f - absorb * .9f));
+        meal.t.localScale = Vector3.one * meal.biteSize * (1f - absorb);
+        eater.visual.Engulf(meal.t.position, meal.biteSize * (1f - absorb), Mathf.Sin(Mathf.Min(1f, k / .42f) * Mathf.PI * .5f) * (1f - absorb));
+        if (k >= 1f)
+        {
+            eater.engulfMeal = null; meal.swallowedBy = null;
+            if (meal == player) meal.t.gameObject.SetActive(false);
+            else Respawn(meal, false);
+        }
     }
     void Interact(B n, float d)
     {
         float touch = SpermvilleEcologyPlan.ContactRadius(player.size, n.size);
         if (d > touch) return;
-        if (player.size > n.size * EatRatio(true))
+        if (player.size > n.size * EatRatio(true) && player.engulfMeal == null && n.engulfMeal == null)
         {
             Grow(player, SpermvilleEcologyPlan.PreyArea(n.size, gen, Lv("metab"))); eaten++;
             if (seededEcology == null)
@@ -641,9 +657,8 @@ public partial class DarwinGame : BGGame
             }
             if (spikesLeft > 0) { spikesLeft--; n.size *= 0.7f; graceT = 1.3f; BGAudio.Synth("bonk", 0.8f); BGHaptics.Heavy(); BGJuice.Shake(0.3f); player.vel = -(n.t.position - player.t.position).normalized * 8f; BGOverlay.I.Float(player.t.position, BGLoc.T("spiked", "SPIKED!"), BGUI.Accent2, 70, cam); return; }
             // The predator visibly engulfs the player before the continue screen appears.
-            n.visual.Swallow(); Die("eaten");
+            if (n.engulfMeal == null) { Swallow(n, player); Die("eaten"); }
         }
-        else { var away = (player.t.position - n.t.position).normalized; player.vel += away * 3f; n.vel -= away * 3f; }
     }
     void NpcVsNpc()
     {
@@ -651,14 +666,56 @@ public partial class DarwinGame : BGGame
             for (int j = i + 1; j < npcs.Count; j++)
             {
                 var a = npcs[i]; var b = npcs[j]; if (!a.alive || !b.alive) continue;
-                float touch = (a.size + b.size) * .4f;
+                float touch = SpermvilleEcologyPlan.ContactRadius(a.size, b.size);
                 if ((a.t.position - b.t.position).sqrMagnitude > touch * touch) continue;
                 // Keep the near-player food chain available long enough to chase it. A
                 // distant hunter may still feed, but cannot erase the opening shoal.
                 if (gen <= 1 && ((a.t.position - player.t.position).sqrMagnitude < 25f * player.size * player.size || (b.t.position - player.t.position).sqrMagnitude < 25f * player.size * player.size)) continue;
+                if (a.engulfMeal != null || b.engulfMeal != null) continue;
                 if (a.size > b.size * 1.2f) { Grow(a, b.size * b.size * .4f); Swallow(a, b); }
                 else if (b.size > a.size * 1.2f) { Grow(b, a.size * a.size * .4f); Swallow(b, a); }
             }
+    }
+
+    // All actors use this water-plane solver: deterministic, allocation-free and
+    // independent of disabled legacy rigidbodies. Only an active meal bypasses it.
+    void SolveContacts()
+    {
+        for (int pass = 0; pass < 4; pass++)
+        {
+            for (int i = 0; i < npcs.Count; i++)
+            {
+                var a = npcs[i];
+                if (!a.alive || !a.t.gameObject.activeSelf) continue;
+                if (player.alive) Separate(player, a, pass == 0);
+                for (int j = i + 1; j < npcs.Count; j++)
+                    if (npcs[j].alive && npcs[j].t.gameObject.activeSelf) Separate(a, npcs[j], pass == 0);
+            }
+        }
+    }
+    void Separate(B a, B b, bool animate)
+    {
+        Vector3 delta = b.t.position - a.t.position; delta.y = 0;
+        float radius = SpermvilleEcologyPlan.ContactRadius(a.t.localScale.x, b.t.localScale.x);
+        float d2 = delta.sqrMagnitude;
+        if (d2 >= radius * radius) return;
+        float d = Mathf.Sqrt(d2);
+        Vector3 normal = d > .0001f ? delta / d : ((a.id & 1) == 0 ? Vector3.right : Vector3.forward);
+        float massA = Mathf.Max(.01f, a.size * a.size), massB = Mathf.Max(.01f, b.size * b.size);
+        float shareA = massB / (massA + massB), shareB = 1 - shareA;
+        Vector3 correction = normal * (radius - d + .001f);
+        a.t.position -= correction * shareA; b.t.position += correction * shareB;
+        float closing = Vector3.Dot(a.vel - b.vel, normal);
+        if (closing > 0)
+        {
+            Vector3 impulse = normal * closing * 1.12f;
+            a.vel -= impulse * shareA; b.vel += impulse * shareB;
+        }
+        if (animate)
+        {
+            float force = Mathf.Clamp01((radius - d) / Mathf.Max(.1f, radius) * 4f + closing * .025f);
+            a.visual.Contact(normal, force); b.visual.Contact(-normal, force);
+        }
     }
     void Die(string why)
     {
@@ -671,8 +728,12 @@ public partial class DarwinGame : BGGame
         if (why == "eaten")
         {
             var pt = player.t; int deathEpoch = worldEpoch; float deathSize = player.size;
-            BGTween.Run(.3f, k => { if (pt && worldEpoch == deathEpoch && !player.alive) pt.localScale = Vector3.one * deathSize * (1 - k); }, Ease.InBack,
-                () => { if (pt && worldEpoch == deathEpoch && !player.alive) pt.gameObject.SetActive(false); });
+            BGTween.Run(.9f, k =>
+            {
+                if (!pt || worldEpoch != deathEpoch || player.alive) return;
+                if (player.swallowedBy != null) UpdateSwallow(player, Mathf.Max(0, k * .9f - player.biteAge));
+                else pt.localScale = Vector3.one * deathSize * (1 - k);
+            }, Ease.Linear, () => { if (pt && worldEpoch == deathEpoch && !player.alive) pt.gameObject.SetActive(false); });
         }
         if (flow != null) flow.HideHand();
         if (seededEcology != null) EndSeededEcology(why == "eaten" ? SeededEcologyResult.Eaten : SeededEcologyResult.Starved);

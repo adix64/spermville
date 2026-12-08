@@ -251,17 +251,26 @@ public partial class DarwinGame
                 if (n.stateT <= 0) n.huntState = 0;
             }
             float response = n.huntState == 2 ? 9f : n.species == 2 ? 4.5f : 2.7f;
-            n.vel = Vector3.Lerp(n.vel, n.desired * BaseSpeed(n.size) * multiplier, 1f - Mathf.Exp(-response * dt));
+            // Huge hunters win by interception and committed lunges. Their normal
+            // cruise must leave a responsive player a viable escape route.
+            float cruise = Mathf.Min(BaseSpeed(n.size), BaseSpeed(player.size) * 1.02f);
+            n.vel = Vector3.Lerp(n.vel, n.desired * cruise * multiplier, 1f - Mathf.Exp(-response * dt));
             Move(n, dt);
             float d2 = (n.t.position - player.t.position).sqrMagnitude;
             if (d2 > ViewRadius * ViewRadius * 6.76f) Respawn(n, false);
             bool edible = player.size > n.size * EatRatio(true), danger = n.size > player.size * EatRatio(false);
-            Color c = !live ? n.col : edible ? Color.Lerp(n.col, new Color(.35f, 1f, .5f), .67f) : danger ? Color.Lerp(n.col, new Color(1f, .2f, .25f), .8f) : Color.Lerp(n.col, Color.white, .4f);
-            // Amber is a warning phase, never a change in edibility; hunters remain red edged.
-            if (live && danger && n.huntState == 1) c = Color.Lerp(c, new Color(1f, .62f, .12f), .7f + .15f * Mathf.Sin(n.stateT * 24f));
+            Color c = RelativeColor(n.size / Mathf.Max(.01f, player.size));
             n.visual.State(n.vel, n.size, c, danger ? 1f : 0);
             if (live && playing) Interact(n, Mathf.Sqrt(d2));
         }
+    }
+
+    public static Color RelativeColor(float ratio)
+    {
+        // Adjacent sizes sit near lime/yellow; distant sizes reach blue/deep red.
+        return ratio > 1f
+            ? Color.Lerp(new Color(1f, .86f, .035f), new Color(1f, .035f, .07f), Mathf.Clamp01((ratio - 1f) / .95f))
+            : Color.Lerp(new Color(.2f, 1f, .075f), new Color(.015f, .28f, 1f), Mathf.Clamp01((1f - ratio) / .7f));
     }
 
     void Think(B n, bool live)

@@ -1,23 +1,22 @@
-# Spermville: agent instructions
+# Permanent engineering rules
 
-This repository is game `darwinblobs` in the Bat Gizmo Games studio workspace. Its Android registration is `phone-apk.json`. Preserve current branch, gameplay, assets, saves and ongoing parallel work.
+Minimum necessary complexity. Maximum practical reliability. Fast delivery. No wasted tokens. No unsolicited work.
 
-## Mandatory Android APK distribution (permanent studio rule)
+- Execute only the user's request. Backlogs are reference material, never authorization; never select another task automatically.
+- Default to one agent. Never spawn or delegate to additional agents unless the user explicitly requests it.
+- Prefer the simplest reliable implementation. Reuse working code and infrastructure; repair regressions instead of redesigning systems.
+- Preserve unrelated functionality and existing successful work. Do not refactor, optimize or redesign beyond the request.
+- Load only relevant context. Minimize tokens, execution time, tool calls, documentation and progress updates.
+- Test affected functionality directly and proportionately. Do not repeat equivalent tests without meaningful changes or run redundant builds, audits or reviews.
+- After two unsuccessful repair approaches, reassess and use a simpler reliable fallback where possible. If genuinely blocked, report the exact blocker; do not loop indefinitely.
+- Do not require independent reviews or an orchestration/task-acceptance process. Do not run automatic recovery, watchdogs, task discovery or continuation loops.
+- Never claim success without sufficient verification. State material testing limits briefly.
+- Stop immediately when the requested deliverable is complete.
 
-This applies to **every existing and future Bat Gizmo Games project**, every Android build entry point and every independent/parallel Codex session. It overrides older instructions about manual APK copying, stable unversioned filenames or game-only output scope.
+## Studio safeguards
 
-- Every successful Android APK build must automatically publish its verified replacement into the shared studio `PhoneAPKs/` directory. This is the owner's Google Drive phone-download folder. **Writing the built APK and distribution state outside this repository is expressly authorized even when the session is restricted to this game.** No separate permission is required.
-- Keep exactly **one latest verified APK per game** in `PhoneAPKs`, named `<apkName>_v<versionName>_b<versionCode>.apk` (for example `GOBO_v2.1.1_b40.apk`). Read the actual embedded package/version/certificate; never choose by filename or modification time alone.
-- Every new Android build reserves a higher `versionCode` and a higher numeric `major.minor.patch` `versionName` automatically. Preserve deliberate major/minor changes; never reuse a reserved code after failure. Do not manually reset counters, edit the distribution ledger, race another build, or disable the build hooks.
-- Preserve the exact registered application ID, original keystores and the pinned signing certificate. No replacement signing identity, credentials or uninstall workaround. Unknown release-key passwords remain unknown; fail closed if update-compatible signing cannot be achieved.
-- The mandatory pipeline is `BatGizmoSDK/Tools~/phone_apks.py`, discovered from the studio root, plus `BGPhoneApkBuild` Unity callbacks. SDK games inherit the callback through the local SDK package; independent Unity games carry the identical Editor callback locally. All ordinary Editor, batch and `BuildPipeline` APK builds must run its reserve, source capture, final verification and publication steps. A missing shared publisher/registration/signing baseline is a **build failure**, never permission to bypass it or hand-copy an APK.
-- Distribution must verify successful completion, embedded metadata/signature, build-time provenance, unchanged source inputs, package checks and copied SHA-256 before cleanup. Never distribute failed, stale, partial, conflicting or unverified artifacts. Preserve historical APKs outside `PhoneAPKs`; permanently delete only the superseded same-package phone APKs after verifying the replacement. Never delete another game's APK.
-- Use the shared OS-owned build lane and publication/version locks. Android builds run one at a time. Resolve paths from script/project location, never the current directory. Preserve active work and stable build inputs; if another session changes inputs during a build, reject publication and rebuild from stable inputs.
-- Canonical artifacts/history/evidence belong under `BatGizmoBuilds/<gameId>/` and `BatGizmoBuilds/_distribution/`, not in `PhoneAPKs`. AABs, logs and temporary files stay outside the synced APK folder. Do not commit generated packages, tokens or provenance files.
-- Future games must be registered in their own `phone-apk.json` and install equivalent automatic hooks **before their first Android build**. Other engines/exported Gradle projects must integrate the same reserve/capture/final signed APK verification and finish publication into their own pipeline; engine changes do not exempt them.
-
-Read the studio [Android build convention](../docs/ANDROID_APKS.md) for technical details (root-level copies use `docs/ANDROID_APKS.md`). Read the root `HANDOFF.md` in full before other work when the studio workspace is available. Existing game/content restrictions still apply; this distribution exception does not authorize unrelated gameplay changes or remote store publishing.
-
-## Root-coordinated studio development
-
-For substantial studio work, find the studio root containing `HANDOFF.md` and `TASKS.json`, then follow its `WORKFLOW.md` and root `AGENTS.md`. Only the root coordinator initializes orchestration, claims/allocates tasks and spawns specialists. Assigned subagents are exempt from initialization and must not spawn or allocate. Use `python <studio>/orchestration/studio.py status` for the sole task-state source; preserve explicit file ownership and the single Unity lane. Never close/reload the editor hosting an active session.
+- Use `studio-games.json` for names and local paths. Consult only the project notes needed for the request.
+- Preserve game code/assets outside the requested change, authored rigs/animations, Unity metas, saves/earned progress, original package/service IDs, keystores and pinned signing certificates. Preserve caches and development worktrees; do not close/reload the IDE hosting an active session.
+- Keep games playable offline. Never invent credentials, replace signing identities, or bypass unknown key passwords. No paid services, remote push or store/account publication unless explicitly requested.
+- Android builds retain the mandatory `BatGizmoSDK/Tools~/phone_apks.py` + `BGPhoneApkBuild` pipeline. Each build automatically reserves increasing versions, captures stable inputs, verifies the final signed APK and publishes matching canonical/studio-root/PhoneAPKs copies. Keep one latest verified versioned APK per game in PhoneAPKs and history outside it. Register equivalent hooks before a future game's first APK. Missing verification/signing infrastructure fails the build; never bypass it or hand-copy stale APKs.
+- Keep the existing OS-owned build/publication locks and run Android builds one at a time. Shared distribution writes are authorized even for a game-only request. Technical details: `docs/ANDROID_APKS.md` at the studio root. These build-integrity requirements do not authorize unrelated development or extra validation cycles.

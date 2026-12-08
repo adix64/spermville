@@ -3,8 +3,8 @@
  "title": "Spermville",
  "tagline": "Eat. Evolve. Survive.",
  "packageName": "com.BatGizmoGames.DarwinsBlobs",
- "versionName": "1.1.6",
- "versionCode": 10,
+ "versionName": "1.1.10",
+ "versionCode": 14,
  "fontResource": "BGFonts/Sniglet-ExtraBold",
  "colorBg": "#0B1A14",
  "colorPanel": "#13291F",
@@ -56,21 +56,24 @@
    "name": "Survival of the Fittest",
    "desc": "Reach generation 5",
    "stat": "best_generation",
-   "target": 5
+   "target": 5,
+   "rewardCoins": 50
   },
   {
    "id": "gen_10",
    "name": "Apex Organism",
    "desc": "Reach generation 10",
    "stat": "best_generation",
-   "target": 10
+   "target": 10,
+   "rewardCoins": 50
   },
   {
    "id": "gen_15",
    "name": "Origin of Species",
    "desc": "Reach generation 15",
    "stat": "best_generation",
-   "target": 15
+   "target": 15,
+   "rewardCoins": 50
   },
   {
    "id": "eat_1",
@@ -85,21 +88,24 @@
    "name": "Food Chain Climber",
    "desc": "Eat 200 blobs",
    "stat": "blobs_eaten",
-   "target": 200
+   "target": 200,
+   "rewardCoins": 50
   },
   {
    "id": "eat_2000",
    "name": "Primordial Glutton",
    "desc": "Eat 2,000 blobs",
    "stat": "blobs_eaten",
-   "target": 2000
+   "target": 2000,
+   "rewardCoins": 50
   },
   {
    "id": "food_1000",
    "name": "Grazer",
    "desc": "Eat 1,000 nutrients",
    "stat": "food",
-   "target": 1000
+   "target": 1000,
+   "rewardCoins": 50
   },
   {
    "id": "mut_25",
@@ -122,7 +128,8 @@
    "name": "Dominant Species",
    "desc": "Score 15,000 in one run",
    "stat": "best_score",
-   "target": 15000
+   "target": 15000,
+   "rewardCoins": 50
   },
   {
    "id": "runs_50",
@@ -139,6 +146,650 @@
    "stat": "items_bought",
    "target": 1,
    "retired": true
+  },
+  {
+   "id": "darwinblobs.mastery.between_two_blooms.v1",
+   "name": "Between Two Blooms",
+   "desc": "Eat 75 nutrients in one run. No continues.",
+   "stat": "food",
+   "target": 75.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "between_two_blooms",
+   "quote": "Two gardens share one safe path.",
+   "rarity": "common",
+   "rewardCoins": 25
+  },
+  {
+   "id": "darwinblobs.mastery.follow_the_supper.v1",
+   "name": "Follow the Supper",
+   "desc": "Eat 125 nutrients and 5 prey in one run. No continues.",
+   "stat": "food",
+   "target": 125.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "blobs_eaten",
+     "target": 5.0
+    }
+   ],
+   "artId": "follow_the_supper",
+   "quote": "A moving feast still needs a direction.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.leave_the_crowded_plate.v1",
+   "name": "Leave the Crowded Plate",
+   "desc": "Eat 200 nutrients in one run. No continues.",
+   "stat": "food",
+   "target": 200.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "leave_the_crowded_plate",
+   "quote": "The quiet plate feeds just as well.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.before_the_window_closes.v1",
+   "name": "Before the Window Closes",
+   "desc": "Eat 50 nutrients and collect a cyst in one run. No continues.",
+   "stat": "food",
+   "target": 50.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "cysts",
+     "target": 1.0
+    }
+   ],
+   "artId": "before_the_window_closes",
+   "quote": "The bloom has a second course.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.upstream_mouth.v1",
+   "name": "Upstream Mouth",
+   "desc": "Eat 100 nutrients and reach generation 4 in one run. No continues.",
+   "stat": "food",
+   "target": 100.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "generation",
+     "target": 4.0
+    }
+   ],
+   "artId": "upstream_mouth",
+   "quote": "Let lunch come toward you.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.three_quiet_patches.v1",
+   "name": "Three Quiet Patches",
+   "desc": "Eat 3,000 nutrients across your runs.",
+   "stat": "food",
+   "target": 3000.0,
+   "perRun": false,
+   "finishRun": false,
+   "noContinue": false,
+   "requirements": [],
+   "artId": "three_quiet_patches",
+   "quote": "Small meals make a long afternoon.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.refuge_pantry.v1",
+   "name": "Refuge Pantry",
+   "desc": "Collect 3 cysts and eat 75 nutrients in one run. No continues.",
+   "stat": "cysts",
+   "target": 3.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 75.0
+    }
+   ],
+   "artId": "refuge_pantry",
+   "quote": "A good hiding place can also feed you.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.food_before_flight.v1",
+   "name": "Food Before Flight",
+   "desc": "Eat 150 nutrients and evolve 3 times in one run. No continues.",
+   "stat": "food",
+   "target": 150.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "evolutions",
+     "target": 3.0
+    }
+   ],
+   "artId": "food_before_flight",
+   "quote": "Take the bite, then take the gap.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.straggler_catch.v1",
+   "name": "Straggler Catch",
+   "desc": "Eat 10 prey in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 10.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "straggler_catch",
+   "quote": "There is always one at the end of the line.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.split_the_school.v1",
+   "name": "Split the School",
+   "desc": "Eat 20 prey in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 20.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "split_the_school",
+   "quote": "Make space before the bite.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.selected_mouthful.v1",
+   "name": "Selected Mouthful",
+   "desc": "Eat 15 prey and 100 nutrients in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 15.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 100.0
+    }
+   ],
+   "artId": "selected_mouthful",
+   "quote": "Some neighbors are meant to be neighbors.",
+   "rarity": "common",
+   "rewardCoins": 25
+  },
+  {
+   "id": "darwinblobs.mastery.after_the_lunge.v1",
+   "name": "After the Lunge",
+   "desc": "Eat 25 prey and reach generation 5 in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 25.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "generation",
+     "target": 5.0
+    }
+   ],
+   "artId": "after_the_lunge",
+   "quote": "The lunge leaves a small answer.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.go_around_the_jaw.v1",
+   "name": "Go Around the Jaw",
+   "desc": "Eat 30 prey and collect 2 cysts in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 30.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "cysts",
+     "target": 2.0
+    }
+   ],
+   "artId": "go_around_the_jaw",
+   "quote": "Give the big mouth space.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.predator_traffic.v1",
+   "name": "Predator Traffic",
+   "desc": "Eat 40 prey in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 40.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "predator_traffic",
+   "quote": "Two mouths can open one lane.",
+   "rarity": "epic",
+   "rewardCoins": 100
+  },
+  {
+   "id": "darwinblobs.mastery.ride_the_straggler.v1",
+   "name": "Ride the Straggler",
+   "desc": "Eat 35 prey and 150 nutrients in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 35.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 150.0
+    }
+   ],
+   "artId": "ride_the_straggler",
+   "quote": "Follow the small wake.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.safe_return_of_the_shoal.v1",
+   "name": "Safe Return of the Shoal",
+   "desc": "Eat 500 prey across your runs.",
+   "stat": "blobs_eaten",
+   "target": 500.0,
+   "perRun": false,
+   "finishRun": false,
+   "noContinue": false,
+   "requirements": [],
+   "artId": "safe_return_of_the_shoal",
+   "quote": "Protect the path before you feed.",
+   "rarity": "epic",
+   "rewardCoins": 100
+  },
+  {
+   "id": "darwinblobs.mastery.across_the_slip.v1",
+   "name": "Across the Slip",
+   "desc": "Reach generation 6 and eat 150 nutrients in one run. No continues.",
+   "stat": "generation",
+   "target": 6.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 150.0
+    }
+   ],
+   "artId": "across_the_slip",
+   "quote": "A running river still has two sides.",
+   "rarity": "common",
+   "rewardCoins": 25
+  },
+  {
+   "id": "darwinblobs.mastery.turn_with_the_water.v1",
+   "name": "Turn With the Water",
+   "desc": "Reach generation 8 and collect 4 cysts in one run. No continues.",
+   "stat": "generation",
+   "target": 8.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "cysts",
+     "target": 4.0
+    }
+   ],
+   "artId": "turn_with_the_water",
+   "quote": "Wait until the river turns.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.drift_sideways.v1",
+   "name": "Drift Sideways",
+   "desc": "Reach generation 7 and eat 25 prey in one run. No continues.",
+   "stat": "generation",
+   "target": 7.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "blobs_eaten",
+     "target": 25.0
+    }
+   ],
+   "artId": "drift_sideways",
+   "quote": "Push sideways when the water pulls.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.second_door.v1",
+   "name": "Second Door",
+   "desc": "Evolve 5 times and select 3 mutations in one run. No continues.",
+   "stat": "evolutions",
+   "target": 5.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "mutations",
+     "target": 3.0
+    }
+   ],
+   "artId": "second_door",
+   "quote": "One door is never the whole garden.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.look_back_from_refuge.v1",
+   "name": "Look Back from Refuge",
+   "desc": "Collect 5 cysts and reach generation 6 in one run. No continues.",
+   "stat": "cysts",
+   "target": 5.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "generation",
+     "target": 6.0
+    }
+   ],
+   "artId": "look_back_from_refuge",
+   "quote": "Safety starts after you turn the corner.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.leave_before_the_rush.v1",
+   "name": "Leave Before the Rush",
+   "desc": "Eat 250 nutrients and collect 3 cysts in one run. No continues.",
+   "stat": "food",
+   "target": 250.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "cysts",
+     "target": 3.0
+    }
+   ],
+   "artId": "leave_before_the_rush",
+   "quote": "The glow is not a reason to stay.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.no_bite_taken.v1",
+   "name": "No Bite Taken",
+   "desc": "Reach generation 8 and eat 30 prey before being caught, without continuing.",
+   "stat": "generation",
+   "target": 8.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "blobs_eaten",
+     "target": 30.0
+    }
+   ],
+   "artId": "no_bite_taken",
+   "quote": "Leave both hunters hungry.",
+   "rarity": "epic",
+   "rewardCoins": 100
+  },
+  {
+   "id": "darwinblobs.mastery.nourish_the_nursery.v1",
+   "name": "Nourish the Nursery",
+   "desc": "Evolve 4 times and eat 200 nutrients in one run. No continues.",
+   "stat": "evolutions",
+   "target": 4.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 200.0
+    }
+   ],
+   "artId": "nourish_the_nursery",
+   "quote": "Growth begins with a good meal.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.open_water_form.v1",
+   "name": "Open Water Form",
+   "desc": "Select 4 mutations in one run. No continues.",
+   "stat": "mutations",
+   "target": 4.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "open_water_form",
+   "quote": "Change shape to fit the water.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.hunter_frame.v1",
+   "name": "Hunter Frame",
+   "desc": "Select 3 mutations and eat 40 prey in one run. No continues.",
+   "stat": "mutations",
+   "target": 3.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "blobs_eaten",
+     "target": 40.0
+    }
+   ],
+   "artId": "hunter_frame",
+   "quote": "Strength works when it makes a little space.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.hold_through_growth.v1",
+   "name": "Hold Through Growth",
+   "desc": "Evolve 8 times in one run. No continues.",
+   "stat": "evolutions",
+   "target": 8.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "hold_through_growth",
+   "quote": "The bloom is quick. The growth takes longer.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.new_shape_same_refuge.v1",
+   "name": "New Shape, Same Refuge",
+   "desc": "Select 5 mutations and collect 5 cysts in one run. No continues.",
+   "stat": "mutations",
+   "target": 5.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "cysts",
+     "target": 5.0
+    }
+   ],
+   "artId": "new_shape_same_refuge",
+   "quote": "A familiar shelter can grow a new silhouette.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.two_ways_to_change.v1",
+   "name": "Two Ways to Change",
+   "desc": "Select 50 mutations and complete 50 evolutions across your runs.",
+   "stat": "mutations",
+   "target": 50.0,
+   "perRun": false,
+   "finishRun": false,
+   "noContinue": false,
+   "requirements": [
+    {
+     "stat": "evolutions",
+     "target": 50.0
+    }
+   ],
+   "artId": "two_ways_to_change",
+   "quote": "Leave one habitat ready for the next.",
+   "rarity": "epic",
+   "rewardCoins": 100
+  },
+  {
+   "id": "darwinblobs.mastery.spend_the_right_moment.v1",
+   "name": "Spend the Right Moment",
+   "desc": "Finish with generation 12 and 6 cysts collected, without continuing.",
+   "stat": "generation",
+   "target": 12.0,
+   "perRun": true,
+   "finishRun": true,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "cysts",
+     "target": 6.0
+    }
+   ],
+   "artId": "spend_the_right_moment",
+   "quote": "Do not change shape until you have room.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.golden_passenger.v1",
+   "name": "Golden Passenger",
+   "desc": "Collect 25 ancient cysts across your runs.",
+   "stat": "cysts",
+   "target": 25.0,
+   "perRun": false,
+   "finishRun": false,
+   "noContinue": false,
+   "requirements": [],
+   "artId": "golden_passenger",
+   "quote": "The old one waits a little longer.",
+   "rarity": "uncommon",
+   "rewardCoins": 40
+  },
+  {
+   "id": "darwinblobs.mastery.lantern_at_the_far_edge.v1",
+   "name": "Lantern at the Far Edge",
+   "desc": "Eat 400 nutrients in one run. No continues.",
+   "stat": "food",
+   "target": 400.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "lantern_at_the_far_edge",
+   "quote": "The far light is worth a little drift.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.shoal_reunion.v1",
+   "name": "Shoal Reunion",
+   "desc": "Eat 60 prey and 250 nutrients in one run. No continues.",
+   "stat": "blobs_eaten",
+   "target": 60.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 250.0
+    }
+   ],
+   "artId": "shoal_reunion",
+   "quote": "Leave the school room to find itself.",
+   "rarity": "rare",
+   "rewardCoins": 60
+  },
+  {
+   "id": "darwinblobs.mastery.quiet_ancient_refuge.v1",
+   "name": "Quiet Ancient Refuge",
+   "desc": "Collect 10 ancient cysts in one run. No continues.",
+   "stat": "cysts",
+   "target": 10.0,
+   "perRun": true,
+   "finishRun": false,
+   "noContinue": true,
+   "requirements": [],
+   "artId": "quiet_ancient_refuge",
+   "quote": "The oldest guard leaves one approach open.",
+   "rarity": "epic",
+   "rewardCoins": 100
+  },
+  {
+   "id": "darwinblobs.mastery.the_tide_remembers.v1",
+   "name": "The Tide Remembers",
+   "desc": "Finish with generation 15, 300 nutrients and 50 prey eaten, without continuing.",
+   "stat": "generation",
+   "target": 15.0,
+   "perRun": true,
+   "finishRun": true,
+   "noContinue": true,
+   "requirements": [
+    {
+     "stat": "food",
+     "target": 300.0
+    },
+    {
+     "stat": "blobs_eaten",
+     "target": 50.0
+    }
+   ],
+   "artId": "the_tide_remembers",
+   "quote": "See what comes back with the water.",
+   "rarity": "legendary",
+   "rewardCoins": 60
   }
  ],
  "missions": [

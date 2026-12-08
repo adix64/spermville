@@ -128,8 +128,9 @@ public sealed class SpermvilleEcologyPlan
     public int VisualSeed(int visit) => unchecked((int)Stream(visit, 3, 0).NextUInt());
 
     public static float AdaptationSeconds(int generation) => Math.Min(28f, 22f + Math.Max(0, generation - 1) * 2f);
-    public static float BaseSpeed(float size) => 4.2f / (float)Math.Pow(Math.Max(.6f, Math.Min(2.5f, size)), .28f) + .6f;
-    public static float ContactRadius(float player, float other) => (player + other) * .4f;
+    // Keep swimming in body lengths per second as the microscope pulls back.
+    public static float BaseSpeed(float size) => 4.8f * (float)Math.Pow(Math.Max(.6f, size), .9f);
+    public static float ContactRadius(float player, float other) => (player + other) * .79f;
     public static float CaptureRadius(float player, bool cyst) => player * .5f + (cyst ? .3f : .1f);
     public static float EatRatio(bool playerEats, int mouth) => playerEats ? 1.15f - .06f * mouth : 1.15f;
     public static float NutrientArea(int metabolism) => .022f * (1 + .3f * metabolism);

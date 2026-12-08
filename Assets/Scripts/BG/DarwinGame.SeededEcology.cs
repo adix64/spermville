@@ -171,7 +171,7 @@ public partial class DarwinGame
         n.t.localScale = Vector3.one * size;
         n.t.gameObject.SetActive(true);
         n.alive = true;
-        n.swallowedBy = null;
+        n.swallowedBy = n.engulfMeal = null;
         n.size = size;
         n.vel = Vector3.zero;
         n.wander = n.desired = heading;

@@ -1,0 +1,215 @@
+{
+ "gameId": "darwinblobs",
+ "art": [
+  {
+   "id": "darwinblobs.mastery.between_two_blooms.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/between_two_blooms.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/between_two_blooms.png",
+   "sha256": "3af7147a6efd0c3f5ff12514a6b2eccb224009c94aa9dcb29b2fef51f04f9b49"
+  },
+  {
+   "id": "darwinblobs.mastery.follow_the_supper.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/follow_the_supper.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/follow_the_supper.png",
+   "sha256": "c695820c6480e396b1f3f47d339dd808c93d1c0f2c8914a30dd60080dc415ed8"
+  },
+  {
+   "id": "darwinblobs.mastery.leave_the_crowded_plate.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/leave_the_crowded_plate.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/leave_the_crowded_plate.png",
+   "sha256": "48c28cced93a7db46013167018a525f545925216099d89888f8d064efd2f8778"
+  },
+  {
+   "id": "darwinblobs.mastery.before_the_window_closes.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/before_the_window_closes.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/before_the_window_closes.png",
+   "sha256": "64c75f75588c391ac0dc934a2c84ded8628e7c507ffb2e041177dad80410c1db"
+  },
+  {
+   "id": "darwinblobs.mastery.upstream_mouth.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/upstream_mouth.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/upstream_mouth.png",
+   "sha256": "1cf8ac70ab38fe7bba086bd08fbbb0d76d6ade57c97573288938f67a1bd93b31"
+  },
+  {
+   "id": "darwinblobs.mastery.three_quiet_patches.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/three_quiet_patches.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/three_quiet_patches.png",
+   "sha256": "9221a9eda819f0707f09ca723d45e6993ffc9f92203f804ec1d5f62cc8c52722"
+  },
+  {
+   "id": "darwinblobs.mastery.refuge_pantry.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/refuge_pantry.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/refuge_pantry.png",
+   "sha256": "909646ce321021d67d62a5b826f4ec701f6bf1fff8ee6750676d637895b04819"
+  },
+  {
+   "id": "darwinblobs.mastery.food_before_flight.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/food_before_flight.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/food_before_flight.png",
+   "sha256": "281485f76c5f44bf904e701ead69f5b872bb0208f4ac2cd9e13cb5d07763dd6f"
+  },
+  {
+   "id": "darwinblobs.mastery.straggler_catch.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/straggler_catch.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/straggler_catch.png",
+   "sha256": "db62be9f2604c2b70292e1616594f63370b565ae2da99a1d95723ad2709e4acb"
+  },
+  {
+   "id": "darwinblobs.mastery.split_the_school.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/split_the_school.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/split_the_school.png",
+   "sha256": "e7a2e89603c6a347ff77bbd6e55640282d20b34c075282f2710e5bfe31ab128d"
+  },
+  {
+   "id": "darwinblobs.mastery.selected_mouthful.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/selected_mouthful.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/selected_mouthful.png",
+   "sha256": "555b706e0dc18e9e977a5400b82eefb5f955703af9f22b7395253c0f2b5094b0"
+  },
+  {
+   "id": "darwinblobs.mastery.after_the_lunge.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/after_the_lunge.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/after_the_lunge.png",
+   "sha256": "869880f711c2bb9654715cc8f606668f8492b10343199b7d12f39be790c06e39"
+  },
+  {
+   "id": "darwinblobs.mastery.go_around_the_jaw.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/go_around_the_jaw.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/go_around_the_jaw.png",
+   "sha256": "673bedf10ea67094aaf977f47af6e7c21d24f2cec4e04c45cba752a5089a475d"
+  },
+  {
+   "id": "darwinblobs.mastery.predator_traffic.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/predator_traffic.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/predator_traffic.png",
+   "sha256": "b90d58c3f4c682aec57db86610e4b6b02d491be5b29e338b13448aea00f0d492"
+  },
+  {
+   "id": "darwinblobs.mastery.ride_the_straggler.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/ride_the_straggler.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/ride_the_straggler.png",
+   "sha256": "2e697439e5dd7f228c29dfd1c39b3180f63e9791246f41739660b5fd71fe3602"
+  },
+  {
+   "id": "darwinblobs.mastery.safe_return_of_the_shoal.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/safe_return_of_the_shoal.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/safe_return_of_the_shoal.png",
+   "sha256": "64405d64399e2ec82eaf73ac14e32e39a6d54bf6af9b6dac291d2bf0c2a8a392"
+  },
+  {
+   "id": "darwinblobs.mastery.across_the_slip.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/across_the_slip.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/across_the_slip.png",
+   "sha256": "bc4071c6c01d6e57ac9ac50708c5e299eb27cc690fac929dca3cb6c4133d1e36"
+  },
+  {
+   "id": "darwinblobs.mastery.turn_with_the_water.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/turn_with_the_water.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/turn_with_the_water.png",
+   "sha256": "389a8ab4b572237de0043136afbfb5f013f808aa7285ce42d2c4e952c86c2668"
+  },
+  {
+   "id": "darwinblobs.mastery.drift_sideways.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/drift_sideways.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/drift_sideways.png",
+   "sha256": "53352e9ad251783a05a8263e551afaab06d7f48586774a46659bd7460ed2f875"
+  },
+  {
+   "id": "darwinblobs.mastery.second_door.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/second_door.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/second_door.png",
+   "sha256": "4bdf3259fdbe09220d350630016c727e81855979baf7d947788bb3119344cc8e"
+  },
+  {
+   "id": "darwinblobs.mastery.look_back_from_refuge.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/look_back_from_refuge.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/look_back_from_refuge.png",
+   "sha256": "62d44677098a553c21ba8c3860ba69e2f8513a9694354df2a29d06cf70a582be"
+  },
+  {
+   "id": "darwinblobs.mastery.leave_before_the_rush.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/leave_before_the_rush.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/leave_before_the_rush.png",
+   "sha256": "1f2a2c4f53d6e534e4fe383cef85bb179c9351ab48658c3408b210a376a98bf3"
+  },
+  {
+   "id": "darwinblobs.mastery.no_bite_taken.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/no_bite_taken.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/no_bite_taken.png",
+   "sha256": "7b49be3a5eff38c247590442b59821597ac4eb23be547a9c26b271e176387454"
+  },
+  {
+   "id": "darwinblobs.mastery.nourish_the_nursery.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/nourish_the_nursery.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/nourish_the_nursery.png",
+   "sha256": "08d11f0e92e95acda5261f0d869a2853a3925bf2efa22b994a87f4b0468ac55f"
+  },
+  {
+   "id": "darwinblobs.mastery.open_water_form.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/open_water_form.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/open_water_form.png",
+   "sha256": "1ed54452e8403c1931f0e26687260147824fdffa991f566406d5d94cd72bf0d3"
+  },
+  {
+   "id": "darwinblobs.mastery.hunter_frame.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/hunter_frame.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/hunter_frame.png",
+   "sha256": "fb4c46ff23c7703f877878cf2c73db1a2bc375d624ff1238f09007ce40405525"
+  },
+  {
+   "id": "darwinblobs.mastery.hold_through_growth.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/hold_through_growth.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/hold_through_growth.png",
+   "sha256": "efac2ec1af690e93704a6076c918e0afff0a2763f6d3ddc1c0c7b1acfe825f92"
+  },
+  {
+   "id": "darwinblobs.mastery.new_shape_same_refuge.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/new_shape_same_refuge.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/new_shape_same_refuge.png",
+   "sha256": "98c249e8049ca238d68b3c1982656dc80fe09cb679fb3b1f7079b27d6c2fd782"
+  },
+  {
+   "id": "darwinblobs.mastery.two_ways_to_change.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/two_ways_to_change.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/two_ways_to_change.png",
+   "sha256": "180506aca671a233a9cb39788c05415541de18bce10920fd0208753f5b205a3f"
+  },
+  {
+   "id": "darwinblobs.mastery.spend_the_right_moment.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/spend_the_right_moment.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/spend_the_right_moment.png",
+   "sha256": "d296bd11ed904daab331b9d5032427122155b715cd8174b8e37fbec8b252beec"
+  },
+  {
+   "id": "darwinblobs.mastery.golden_passenger.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/golden_passenger.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/golden_passenger.png",
+   "sha256": "7bfe71c4bc395b7bfd9aac2821f9f916c9a5fafe48b78d8fe91d6b962fb626f6"
+  },
+  {
+   "id": "darwinblobs.mastery.lantern_at_the_far_edge.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/lantern_at_the_far_edge.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/lantern_at_the_far_edge.png",
+   "sha256": "b22f272b916656b7422fe2c37211ab7a343381e7853813a5f97a320ea7131ca5"
+  },
+  {
+   "id": "darwinblobs.mastery.shoal_reunion.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/shoal_reunion.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/shoal_reunion.png",
+   "sha256": "9667040f263edd7de42ecf0f07ca6f005888c8a99a536049341c490be2e95291"
+  },
+  {
+   "id": "darwinblobs.mastery.quiet_ancient_refuge.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/quiet_ancient_refuge.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/quiet_ancient_refuge.png",
+   "sha256": "d51393598647588692bde53a6f5fafe0db37ce5d5a4adfe4403eb4d394493a0d"
+  },
+  {
+   "id": "darwinblobs.mastery.the_tide_remembers.v1",
+   "master": "docs/initiative_20261204/art/achievement-masters/darwinblobs/masters/the_tide_remembers.png",
+   "runtime": "DarwinBlobs/Assets/Resources/AchievementArt/the_tide_remembers.png",
+   "sha256": "b0a5ffc8fc8625f72db1629baac6f1d7ba20ce94279c7c44f6cd7a79e59ba863"
+  }
+ ]
+}

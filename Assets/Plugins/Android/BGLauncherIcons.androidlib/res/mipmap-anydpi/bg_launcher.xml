@@ -1,0 +1,8 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:drawable="@drawable/bg_launcher_background" />
+  <item>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="13.256558%" android:insetRight="13.256558%" android:insetTop="13.256558%" android:insetBottom="13.256558%">
+  <bitmap android:src="@drawable/bg_launcher_artwork" android:gravity="fill" android:filter="true" />
+</inset>
+  </item>
+</layer-list>
