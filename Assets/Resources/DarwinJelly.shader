@@ -3,6 +3,8 @@ Shader "Darwin/JellyMembrane"
     Properties
     {
         _Color ("Species", Color) = (.35,.95,.6,1)
+        _MatCap ("Glossy studio lighting", 2D) = "white" {}
+        _SatinCap ("Soft studio lighting", 2D) = "white" {}
         _PlayerPearl ("Permanent white player", Float) = 0
         _Speed ("Swim", Float) = 0
         _Gulp ("Swallow", Float) = 0
@@ -26,6 +28,8 @@ Shader "Darwin/JellyMembrane"
             #pragma fragment frag
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            TEXTURE2D(_MatCap); SAMPLER(sampler_MatCap);
+            TEXTURE2D(_SatinCap); SAMPLER(sampler_SatinCap);
             float _PlayerPearl;
             UNITY_INSTANCING_BUFFER_START(Jelly)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Color)
@@ -101,39 +105,24 @@ Shader "Darwin/JellyMembrane"
                 UNITY_SETUP_INSTANCE_ID(i);
                 half3 species=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Color).rgb;
                 species=lerp(species,half3(1,1,1),_PlayerPearl);
-                float phase=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Phase);
-                float gulp=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Gulp);
                 float3 n=normalize(i.normal);
                 float3 view=SafeNormalize(GetCameraPositionWS()-i.world);
-                float nv=saturate(dot(n,view)), fresnel=.035+.965*pow(1-nv,5);
-                float3 key=normalize(float3(-.6,.9,.35)), fill=normalize(float3(.65,.55,-.7));
-                float diffuse=saturate(dot(n,key)), back=saturate(dot(n,-key));
-                float rim=pow(1-nv,2.6);
-                half3 base=species*(.2+diffuse*.66+saturate(dot(n,fill))*.15);
-                // Thin translucent edges and a restrained subsurface nucleus.
-                float nucleus=exp(-dot(i.local.xz,i.local.xz)*32)*.11;
-                base+=species*(back*.18+rim*.27+nucleus);
-                float white=smoothstep(.55,.88,min(species.r,min(species.g,species.b)));
-                float pearl=sin(n.x*5+n.z*4+nv*7);
-                half3 iridescence=lerp(half3(.35,.8,1),half3(1,.38,.72),pearl*.5+.5);
-                base+=iridescence*white*(.13+rim*.24);
-                // A fixed studio environment is cheaper than realtime cubemap captures.
-                // Wide area panels reflect in the outer mucus layer, with narrow wet
-                // highlights on top of the broader inner-skin specular lobe.
-                float3 reflected=reflect(-view,n);
-                float panel=pow(saturate(dot(reflected,normalize(float3(-.45,1,.3)))),18);
-                float strip=pow(saturate(dot(reflected,normalize(float3(.75,.35,-.65)))),46);
-                float warm=pow(saturate(dot(reflected,normalize(float3(-.8,.22,-.45)))),30);
-                float nh=saturate(dot(n,normalize(view+key)));
-                float wet=pow(nh,160)*1.1+pow(nh,28)*.14;
-                half3 reflection=half3(.7,.9,1)*panel*.95+half3(.35,.85,1)*strip*.7+half3(1,.65,.38)*warm*.55;
-                base=base*(1-fresnel*.42)+reflection*(.35+fresnel*.65)+wet;
-                base+=half3(.25,.65,.9)*rim*.2;
-                // Pearl stays visibly white. Colored environmental reflections are
-                // a restrained sheen, never a blue/green/pink body recolor.
+                // The original Fists of Rubbah ceramic/pearl caps, with the same
+                // perspective-correct mapping. Deformation and species colours stay independent.
+                float3 normalVS=mul((float3x3)UNITY_MATRIX_V,n);
+                float3 viewVS=mul((float3x3)UNITY_MATRIX_V,view);
+                float3 axisX=normalize(float3(viewVS.z,0,-viewVS.x));
+                float3 axisY=cross(viewVS,axisX);
+                float2 uv=clamp(float2(dot(normalVS,axisX),dot(normalVS,axisY))*.48+.5,.02,.98);
+                half3 glossy=SAMPLE_TEXTURE2D(_MatCap,sampler_MatCap,uv).rgb;
+                half3 satin=SAMPLE_TEXTURE2D(_SatinCap,sampler_SatinCap,uv).rgb;
+                half shade=dot(lerp(satin,glossy,.78),half3(.2126,.7152,.0722));
+                half spec=max(0,dot(glossy,half3(.2126,.7152,.0722))-.23)*.78*1.65;
+                half3 base=species*(.30+shade*1.65)+spec*half3(.92,.97,1);
+                // The player's permanent white species remains white under the cap lighting.
                 if (_PlayerPearl>.5)
                 {
-                    half luminance=max(dot(base,half3(.2126,.7152,.0722)),.72+diffuse*.13);
+                    half luminance=dot(base,half3(.2126,.7152,.0722));
                     base=lerp(luminance.xxx,base,.10);
                 }
                 return half4(base,1);

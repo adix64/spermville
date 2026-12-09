@@ -65,10 +65,15 @@ public sealed class SpermvilleFeelTest : MonoBehaviour
             Visual(player).State(Vector3.zero, 2, Color.red);
             yield return new WaitForSecondsRealtime(.4f);
             var renderer = T(player).Find("PlayerMesh").GetComponent<Renderer>();
+            Check("transferred_matcaps_supported", renderer.sharedMaterial.shader.isSupported
+                && renderer.sharedMaterial.GetTexture("_MatCap") && renderer.sharedMaterial.GetTexture("_SatinCap"));
             var properties = new MaterialPropertyBlock(); renderer.GetPropertyBlock(properties);
             Check("player_rejects_colored_state", properties.GetColor("_Color") == Color.white);
             Check("player_has_permanent_white_material", renderer.sharedMaterial.GetFloat("_PlayerPearl") == 1 && renderer.sharedMaterial.GetColor("_Color") == Color.white);
             Check("npc_material_is_independent", T(npcs[0]).Find("PlayerMesh").GetComponent<Renderer>().sharedMaterial != renderer.sharedMaterial);
+            Place(npcs[0], T(player).position + Vector3.right * 2.8f, 1.2f);
+            Visual(npcs[0]).State(Vector3.zero, 1.2f, new Color(.3f, .85f, .55f));
+            yield return new WaitForSecondsRealtime(.2f);
             yield return Shot("pearl_white_player");
             Visual(player).ResetMotion(); game.ContinueRun();
             Visual(player).State(Vector3.zero, 2, Color.green);

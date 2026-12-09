@@ -1,0 +1,4 @@
+DarwinGlossyStudio.png: exact copy of Fists of Rubbah RubberStudio.png (Blender ceramic_lightbulb.exr).
+DarwinSatinStudio.png: exact copy of Fists of Rubbah SatinStudio.png (Blender pearl.exr).
+Source: Blender v4.3.0, https://github.com/blender/blender/tree/v4.3.0/release/datafiles/studiolights/matcap
+License: CC0 / public domain. Converted to sRGB using linear/(1+linear).

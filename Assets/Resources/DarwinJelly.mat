@@ -22,7 +22,15 @@ Material:
   m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _MatCap:
+        m_Texture: {fileID: 2800000, guid: 250aed86ccae4289ab028723d06db60d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SatinCap:
+        m_Texture: {fileID: 2800000, guid: 36d79e51bcef41d4b8e4ca94d656d867, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats: []
     m_Colors: []
