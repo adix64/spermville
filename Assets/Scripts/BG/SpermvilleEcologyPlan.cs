@@ -132,7 +132,7 @@ public sealed class SpermvilleEcologyPlan
     public static float BaseSpeed(float size) => 4.8f * (float)Math.Pow(Math.Max(.6f, size), .9f);
     public static float ContactRadius(float player, float other) => (player + other) * .79f;
     public static float CaptureRadius(float player, bool cyst) => player * .5f + (cyst ? .3f : .1f);
-    public static float EatRatio(bool playerEats, int mouth) => playerEats ? 1.15f - .06f * mouth : 1.15f;
+    public static float EatRatio(bool playerEats, int mouth) => playerEats ? Math.Max(1.02f, 1.15f - .06f * mouth) : 1.15f;
     public static float NutrientArea(int metabolism) => .022f * (1 + .3f * metabolism);
     public static float CystArea(int metabolism) => .19f * (1 + .3f * metabolism);
     public static float PreyArea(float size, int generation, int metabolism) =>

@@ -98,6 +98,14 @@ public sealed class DarwinLivingTest : MonoBehaviour
         BGSave.SetInt("coins", 1729); BGEconomy.Grant("sp_coral"); BGEconomy.Equip("species", "sp_coral");
         BGSave.Flush();
         yield return new WaitForSecondsRealtime(1f);
+        bool flowOnly = BG.HasArg("-darwinlivingflowonly");
+        if (flowOnly)
+        {
+            report.mode = "focused continue and lifecycle verification";
+            yield return FlowChecks();
+        }
+        else
+        {
         bool targetsOnly = BG.HasArg("-darwinlivingtargetsonly");
         report.mode = targetsOnly ? "targeted-only; ordinary runs skipped; performance not profiled" : "full; ordinary runs and desktop profile included";
         if (!targetsOnly)
@@ -113,6 +121,7 @@ public sealed class DarwinLivingTest : MonoBehaviour
         yield return NutrientRenderCheck();
         yield return AnimationChecks();
         yield return FlowChecks();
+        }
         CheckMaterials();
         Check("normal_save_untouched", normalSaveHash == FileHash(Path.Combine(Application.persistentDataPath, "bgsave.json"))) ;
         Check("normal_save_backup_untouched", normalBackupHash == FileHash(Path.Combine(Application.persistentDataPath, "bgsave.bak")));
@@ -496,12 +505,20 @@ public sealed class DarwinLivingTest : MonoBehaviour
 
         // Check the same continue transition used after an ad, without invoking a service.
         bool wasPremium = BGIAP.IsPremium;
-        BGSave.SetBool("iap.premium", true); // Offline eligibility only; no purchase/ad is requested.
-        game.BotForceEnd(); yield return new WaitForSecondsRealtime(.4f);
-        Invoke(Shell, "DoContinue"); yield return new WaitForSecondsRealtime(.25f);
+        bool hadLegacyPerks = BGSave.GetBool("iap.legacyPerks.v1");
+        BGSave.SetBool("iap.premium", true); // Isolated fixture's existing legacy entitlement, no purchase/ad.
+        BGSave.SetBool("iap.legacyPerks.v1", true);
+        game.BotForceEnd(); yield return new WaitForSecondsRealtime(1.2f);
+        var continueButton = Array.Find(Shell.GetComponentsInChildren<UnityEngine.UI.Button>(),
+            button => button.GetComponentInChildren<TMPro.TextMeshProUGUI>()?.text == BGLoc.T("continue_free", "CONTINUE"));
+        Check("eligible_continue_button_is_available", continueButton);
+        yield return Shot("continue_offer");
+        if (continueButton) continueButton.onClick.Invoke();
+        yield return new WaitForSecondsRealtime(.25f);
         Check("continue_restores_living_player", game.DiagnosticPlaying && game.DiagnosticFinite && pt.gameObject.activeInHierarchy
             && Shell.Current == BGShell.State.Playing);
         BGSave.SetBool("iap.premium", wasPremium);
+        BGSave.SetBool("iap.legacyPerks.v1", hadLegacyPerks);
 
         game.BotForceEnd(); ResetToMenu(); Shell.StartRun();
         yield return new WaitForSecondsRealtime(.55f);

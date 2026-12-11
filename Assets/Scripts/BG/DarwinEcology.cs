@@ -85,6 +85,7 @@ public partial class DarwinGame
                     n.formidable = true;
                     n.t.position = player.t.position + new Vector3(i % 2 == 0 ? -1 : 1, 0, 1.3f).normalized * 7f;
                 }
+                EnterFromOutside(n);
             }
             if (habitat == 1 || habitat == 5) OpenBloom(false);
             for (int i = 0; i < food.Count; i++) RespawnFood(i, true);
@@ -155,7 +156,7 @@ public partial class DarwinGame
         if (npcs.Count < 3 || graceT > 0 || LearningFirstGeneration && genAge < 18f) return;
         int slot = npcs.Count - 1 - Mathf.FloorToInt(genAge / 10f) % 3;
         var hunter = npcs[slot];
-        if (hunter.swallowedBy != null) return;
+        if (hunter.swallowedBy != null || hunter.engulfMeal != null) return;
         float separation = (hunter.t.position - player.t.position).magnitude;
         if (hunter.alive && hunter.size > player.size * 1.2f && separation < ViewRadius * 1.1f) return;
         Respawn(hunter, false);
@@ -167,6 +168,7 @@ public partial class DarwinGame
         hunter.species = gen >= 3 && (slot & 1) == 0 ? 3 : 0;
         hunter.formidable = true; hunter.huntState = 0; hunter.brainT = 0;
         hunter.visual.SetEcologyStyle(hunter.species); hunter.visual.ResetMotion();
+        EnterFromOutside(hunter);
     }
 
     void OpenBloom(bool notify)
@@ -257,11 +259,10 @@ public partial class DarwinGame
             n.vel = Vector3.Lerp(n.vel, n.desired * cruise * multiplier, 1f - Mathf.Exp(-response * dt));
             Move(n, dt);
             float d2 = (n.t.position - player.t.position).sqrMagnitude;
-            if (d2 > ViewRadius * ViewRadius * 6.76f) Respawn(n, false);
+            if (n.engulfMeal == null && OutsideRecycleRange(n)) { Respawn(n, false); continue; }
             bool edible = player.size > n.size * EatRatio(true), danger = n.size > player.size * EatRatio(false);
             Color c = RelativeColor(n.size / Mathf.Max(.01f, player.size));
             n.visual.State(n.vel, n.size, c, danger ? 1f : 0);
-            if (live && playing) Interact(n, Mathf.Sqrt(d2));
         }
     }
 
@@ -276,6 +277,12 @@ public partial class DarwinGame
     void Think(B n, bool live)
     {
         Vector3 to = player.t.position - n.t.position; float d = to.magnitude;
+        if (n.entering)
+        {
+            var v = cam.WorldToViewportPoint(n.t.position);
+            n.entering = v.z <= 0 || v.x < .05f || v.x > .95f || v.y < .05f || v.y > .95f;
+            if (n.entering) { n.desired = to.normalized; n.swimMult = .65f; return; }
+        }
         bool prey = player.size > n.size * EatRatio(true), hunter = n.size > player.size * EatRatio(false);
         float preySpeed = seededEcology == null ? BGRemote.F("darwin_prey_speed_mult", .52f) : .52f;
         n.swimMult = prey ? preySpeed + (gen > 1 ? .055f * Mathf.Min(gen - 1, 4) : 0) : .7f;
@@ -290,8 +297,11 @@ public partial class DarwinGame
         if (n.huntState == 3) { n.desired = n.wander.normalized; return; }
         n.desired = n.wander.normalized;
         float stillCamo = Lv("camo") > 0 && player.vel.sqrMagnitude < .4f ? .72f : 1f;
-        float sense = (6.3f + Mathf.Min(gen, 8) * .18f) * (1 - .25f * Lv("camo")) * stillCamo;
+        float sense = 6.3f + Mathf.Min(gen, 8) * .18f;
         if (n.formidable) sense = Mathf.Max(sense, ViewHalf.x * 1.45f);
+        // Camouflage changes predator awareness only. Feeding/contact and prey
+        // behaviour use their ordinary rules at every camouflage level.
+        if (hunter) sense *= (1 - .25f * Lv("camo")) * stillCamo;
         if (live && hunter && graceT <= 0 && d < sense)
         {
             if (n.species >= 3) n.formidable = true;
@@ -323,8 +333,8 @@ public partial class DarwinGame
         {
             if (other == n || !other.alive) continue;
             Vector3 delta = other.t.position - n.t.position; float d2 = delta.sqrMagnitude;
-            if (d2 < td && other.size > n.size * 1.2f) { td = d2; threat = other; }
-            if (d2 < md && n.size > other.size * 1.2f) { md = d2; meal = other; }
+            if (d2 < td && CanSwallow(other, n)) { td = d2; threat = other; }
+            if (d2 < md && CanSwallow(n, other)) { md = d2; meal = other; }
             if (n.species == 1 && other.species == 1 && d2 < 16f)
             {
                 center += other.t.position; alignment += other.vel; friends++;

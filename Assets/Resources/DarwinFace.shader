@@ -42,7 +42,7 @@ Shader "Darwin/LivingFace"
                 half3 color;
                 float3 center = float3(side*.30,.435,.235);
                 float alert=saturate(gaze.w), curious=sin(_Time.y*1.5+phase)*.025;
-                float tilt=side*(.10+alert*.42+curious);
+                float tilt=-side*(.10+alert*.42+curious);
                 {
                     float2 iris = gaze.xy + float2(side*gaze.z, sin(_Time.y*1.9+phase+side)*.0025);
                     if (type < .5)

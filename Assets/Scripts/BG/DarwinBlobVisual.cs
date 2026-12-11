@@ -17,6 +17,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     static readonly int GazeId = Shader.PropertyToID("_Gaze"), BlinkId = Shader.PropertyToID("_Blink"), StyleId = Shader.PropertyToID("_Style");
     static readonly int Tail1Id = Shader.PropertyToID("_Tail1"), Tail2Id = Shader.PropertyToID("_Tail2"), Tail3Id = Shader.PropertyToID("_Tail3");
     static readonly int ContactId = Shader.PropertyToID("_Contact"), EngulfId = Shader.PropertyToID("_Engulf"), EnvelopId = Shader.PropertyToID("_Envelop");
+    static readonly int SwimPhaseId = Shader.PropertyToID("_SwimPhase");
     Renderer body, face;
     Material playerMaterial;
     bool playerAppearance;
@@ -29,7 +30,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
     readonly GradientAlphaKey[] wakeAlpha = { new GradientAlphaKey(.12f, 0), new GradientAlphaKey(.055f, .28f), new GradientAlphaKey(0, 1) };
     int historyHead, historySamples, blinkCount, style;
     uint randomState;
-    float phase, clock, swallowAge = 10f, swallowStrength = 1f, speed, size = 1f, mood;
+    float phase, clock, swimPhase, wantedSpeed, swallowAge = 10f, swallowStrength = 1f, speed, size = 1f, mood;
     float historyAge, attentionAge = 100f, attentionImportance, idleAge, nextBlink, blinkAge = 1f, blinkDuration = .17f, blink = 1f;
     float nextSaccade, saccade, tailStretch;
     bool registered, historyInitialized;
@@ -166,7 +167,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
 
     public void State(Vector3 movement, float bodySize, Color tint, float danger = 0)
     {
-        velocity = movement; speed = Mathf.Clamp01(movement.magnitude / Mathf.Max(2f, 4.5f * Mathf.Sqrt(bodySize))); size = bodySize; mood = danger;
+        velocity = movement; wantedSpeed = Mathf.Clamp01(movement.magnitude / Mathf.Max(2f, 4.5f * Mathf.Sqrt(bodySize))); size = bodySize; mood = danger;
         if (playerAppearance) tint = Color.white;
         if (color != tint) { color = tint; SetWakeColor(); }
         if (!trail) return;
@@ -248,6 +249,8 @@ public sealed class DarwinBlobVisual : MonoBehaviour
             if (body.sharedMaterial != playerMaterial) body.sharedMaterial = playerMaterial;
         }
         float dt = Mathf.Min(Time.deltaTime, .1f); if (dt <= 0) return;
+        speed = Mathf.Lerp(speed, wantedSpeed, 1f - Mathf.Exp(-dt * 6f));
+        swimPhase = Mathf.Repeat(swimPhase + dt * Mathf.PI * 2f * (.65f + speed * 1.65f), Mathf.PI * 2f);
         clock += dt; swallowAge += dt; attentionAge += dt;
         float gulp = swallowAge < .9f ? Mathf.Sin(swallowAge / .9f * Mathf.PI) * swallowStrength : 0;
         float recoil = swallowAge < .66f ? Mathf.Sin(swallowAge / .66f * Mathf.PI * 3f) * (1f - swallowAge / .66f) * swallowStrength : 0;
@@ -266,6 +269,7 @@ public sealed class DarwinBlobVisual : MonoBehaviour
         Vector3 p2 = SmoothTailControl(ref tailWorld2, HistoryControl(.23f, 1.05f, 1.9f), 1.9f, 17f, dt);
         Vector3 p3 = SmoothTailControl(ref tailWorld3, HistoryControl(.40f, 1.9f, 3f), 3f, 12f, dt);
         block.Clear(); block.SetColor(ColorId, color); block.SetFloat(PhaseId, phase); block.SetFloat(SpeedId, speed); block.SetFloat(GulpId, gulp);
+        block.SetFloat(SwimPhaseId, swimPhase + phase);
         Vector3 contact = bodyT.InverseTransformDirection(contactDirection);
         block.SetVector(ContactId, new Vector4(contact.x, contact.y, contact.z, contactStrength));
         Vector3 engulf = bodyT.InverseTransformPoint(engulfPosition);
@@ -394,26 +398,46 @@ public sealed class DarwinBlobVisual : MonoBehaviour
 
     static Mesh BuildMembrane()
     {
-        // Uniform rings along the tail axis give the whole continuous skin enough
-        // vertices for round silhouettes, contact dents and broad engulfing lobes.
-        const int rings = 80, sides = 48;
+        // A single surface of revolution, tangent-continuous at its widest ring.
+        // The rear profile tapers all the way to a closed point, rather than
+        // stretching a sphere's last few rings into a separate-looking appendage.
+        const int headRings = 24, rearRings = 72, rings = headRings + rearRings, sides = 32;
+        const float length = 2.3f;
         var vertices = new Vector3[(rings + 1) * (sides + 1)];
         var normals = new Vector3[vertices.Length];
         var triangles = new int[rings * sides * 6]; int t = 0;
         for (int row = 0; row <= rings; row++)
         for (int col = 0; col <= sides; col++)
         {
-            float z = .5f - (float)row / rings;
-            float r = Mathf.Sqrt(Mathf.Max(0, .25f - z * z)), angle = col * Mathf.PI * 2 / sides;
+            float z, r, slope;
+            if (row <= headRings)
+            {
+                float a = row * Mathf.PI * .5f / headRings;
+                z = .5f * Mathf.Cos(a); r = .5f * Mathf.Sin(a);
+                slope = row == 0 ? 0 : Mathf.Cos(a) / Mathf.Max(.0001f, Mathf.Sin(a));
+            }
+            else
+            {
+                float s = (row - headRings) * length / rearRings;
+                float end = Mathf.Max(0, 1f - Mathf.Pow(s / length, 4));
+                float bulb = .5f * Mathf.Exp(-4.2f * s * s / (1f + 1.6f * s));
+                float fine = Mathf.Exp(-4f * s * s);
+                float radius = bulb + .014f * (1f - fine);
+                z = -s; r = radius * Mathf.Sqrt(end);
+                slope = Mathf.Sqrt(end) * (bulb * -4.2f * s * (2f + 1.6f * s) / Mathf.Pow(1f + 1.6f * s, 2)
+                    + .112f * s * fine) - r * 2f * s * s * s / (Mathf.Pow(length, 4) * Mathf.Max(.00001f, end));
+            }
+            float angle = col * Mathf.PI * 2 / sides;
             int i = row * (sides + 1) + col;
             vertices[i] = new Vector3(Mathf.Cos(angle) * r, Mathf.Sin(angle) * r, z);
-            normals[i] = vertices[i].normalized;
+            normals[i] = row == 0 ? Vector3.forward : row == rings ? Vector3.back
+                : new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), slope).normalized;
             if (row == rings || col == sides) continue;
             int next = i + sides + 1;
             triangles[t++] = i; triangles[t++] = next; triangles[t++] = i + 1;
             triangles[t++] = i + 1; triangles[t++] = next; triangles[t++] = next + 1;
         }
-        var mesh = new Mesh { name = "Continuous organic membrane (3969 vertices)" };
+        var mesh = new Mesh { name = "Seamless Prince Rupert drop membrane" };
         mesh.vertices = vertices; mesh.normals = normals; mesh.triangles = triangles;
         mesh.RecalculateBounds(); mesh.UploadMeshData(true); return mesh;
     }

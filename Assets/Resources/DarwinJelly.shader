@@ -9,6 +9,7 @@ Shader "Darwin/JellyMembrane"
         _Speed ("Swim", Float) = 0
         _Gulp ("Swallow", Float) = 0
         _Phase ("Cell seed", Float) = 0
+        _SwimPhase ("Continuous swim phase", Float) = 0
         _Tail1 ("Recent trailing membrane", Vector) = (0,0,-.8,0)
         _Tail2 ("Older trailing membrane", Vector) = (0,0,-1.6,0)
         _Tail3 ("Flagellum tip", Vector) = (0,0,-2.4,0)
@@ -36,6 +37,7 @@ Shader "Darwin/JellyMembrane"
                 UNITY_DEFINE_INSTANCED_PROP(float, _Speed)
                 UNITY_DEFINE_INSTANCED_PROP(float, _Gulp)
                 UNITY_DEFINE_INSTANCED_PROP(float, _Phase)
+                UNITY_DEFINE_INSTANCED_PROP(float, _SwimPhase)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Tail1)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Tail2)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Tail3)
@@ -54,49 +56,47 @@ Shader "Darwin/JellyMembrane"
                 float speed=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Speed);
                 float gulp=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Gulp);
                 float t=_Time.y*3.1+phase;
-                float ripple=sin(p.x*7+t)*sin(p.z*6-t*.7)*(.025+speed*.018);
-                p += v.normal*(ripple + sin(p.z*9-t*2)*gulp*.028);
+                float swim=UNITY_ACCESS_INSTANCED_PROP(Jelly,_SwimPhase);
+                float3 normal=v.normal;
+                // The authored drop already has continuous positions and profile normals.
+                // Bend its entire rear through one smooth curve, preserving the shoulder's
+                // position, tangent and radius. No separate tail material or surface.
+                float q=saturate(-p.z/2.3), w=1-q;
+                if(q>0)
+                {
+                    float3 a=float3(0,0,0), b=float3(0,0,-2.3/3);
+                    float3 c=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Tail2).xyz;
+                    float3 d=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Tail3).xyz;
+                    // Fixed axial stations keep acceleration/history from stretching the tail.
+                    c=float3(clamp(c.x,-.42,.42),0,-2.3*2/3);
+                    d=float3(clamp(d.x,-.65,.65),0,-2.3);
+                    float3 center=3*w*w*q*b+3*w*q*q*c+q*q*q*d;
+                    float3 derivative=3*w*w*(b-a)+6*w*q*(c-b)+3*q*q*(d-c);
+                    float amplitude=.045+speed*.24;
+                    float wave=q*10-swim;
+                    center.x+=amplitude*q*q*sin(wave);
+                    derivative.x+=amplitude*(2*q*sin(wave)+10*q*q*cos(wave));
+                    float3 tangent=SafeNormalize(derivative);
+                    float3 side=SafeNormalize(float3(-tangent.z,0,tangent.x));
+                    p=center+side*p.x+float3(0,p.y,0);
+                    normal=SafeNormalize(side*v.normal.x+float3(0,v.normal.y,0)-tangent*v.normal.z*2.3/max(.01,length(derivative)));
+                }
+                float ripple=sin(v.pos.x*7+t)*sin(v.pos.z*6-t*.7)*(.009+speed*.006)*(1-q)*(1-q);
+                p+=normal*(ripple+sin(v.pos.z*9-t*2)*gulp*.018*(1-q));
                 float4 contact=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Contact);
-                float facing=saturate(dot(v.normal,contact.xyz));
-                p-=contact.xyz*facing*facing*contact.w*.085;
-                p.z -= (1-smoothstep(-.45,.05,p.z))*speed*.12;
-                p.x *= 1+sin(t+p.z*7)*.05*speed;
+                float facing=saturate(dot(normal,contact.xyz));
+                p-=contact.xyz*facing*facing*contact.w*.085*(1-q);
                 float4 engulf=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Engulf);
                 float envelop=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Envelop);
-                float3 ray=SafeNormalize(v.pos.xyz);
+                float3 ray=SafeNormalize(p);
                 float projection=dot(ray,engulf.xyz);
                 float perpendicular=max(0,dot(engulf.xyz,engulf.xyz)-projection*projection);
-                // Radial union with the meal's membrane: the same body surface
-                // reaches around it, then relaxes as the prey enters the cytoplasm.
                 float radius=engulf.w+.07;
                 float lobe=saturate(1-perpendicular/max(.001,radius*radius*1.6))*step(0,projection);
                 float reach=projection+sqrt(max(0,radius*radius-perpendicular));
-                float3 enclosed=p+ray*max(0,reach-length(p))*lobe*envelop;
-                p=enclosed;
-                float3 normal=v.normal;
-                // Recover the original SquishyTrail idea: the rear of the supplied sphere
-                // becomes the flagellum itself. There is no appended tube or root seam.
-                // Preserve the rounded head well behind its widest cross-section;
-                // begin the broad tail shoulder at the original rear third.
-                float q=saturate((-.30-v.pos.z)/.20);
-                if(q>0)
-                {
-                    float u=pow(q,1.65), w=1-u;
-                    float3 a=float3(0,0,-.30);
-                    float3 b=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Tail1).xyz;
-                    float3 c=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Tail2).xyz;
-                    float3 d=UNITY_ACCESS_INSTANCED_PROP(Jelly,_Tail3).xyz;
-                    float3 center=w*w*w*a+3*w*w*u*b+3*w*u*u*c+u*u*u*d;
-                    float3 tangent=SafeNormalize(3*w*w*(b-a)+6*w*u*(c-b)+3*u*u*(d-c)+float3(0,0,-.001));
-                    float3 side=SafeNormalize(float3(-tangent.z,0,tangent.x));
-                    // Broad root, smooth concave taper and a travelling wave increasing
-                    // toward the tip. The root remains the full body cross-section.
-                    float taper=pow(max(.001,1-q),.60);
-                    float wave=(sin(u*9-t*1.8)*(.028+speed*.065)+sin(u*15-t*1.2)*.018)*u*u;
-                    float3 tail=center+side*(p.x*taper+wave)+float3(0,p.y*taper,0);
-                    p=lerp(tail,enclosed,lobe*envelop);
-                    normal=SafeNormalize(side*v.normal.x+float3(0,v.normal.y,0)-tangent*v.normal.z);
-                }
+                float extension=max(0,reach-length(p))*lobe*envelop;
+                p+=ray*extension;
+                normal=SafeNormalize(lerp(normal,SafeNormalize(p-engulf.xyz),saturate(extension*2)));
                 o.world=TransformObjectToWorld(p); o.pos=TransformWorldToHClip(o.world);
                 o.normal=TransformObjectToWorldNormal(normal); o.local=v.pos.xyz; return o;
             }

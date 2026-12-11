@@ -187,6 +187,7 @@ public partial class DarwinGame
         n.visual.ResetMotion();
         Tint(n, n.col);
         if (n.trail) n.trail.Clear();
+        EnterFromOutside(n);
     }
 
     void RespawnSeededCreature(B creature)
