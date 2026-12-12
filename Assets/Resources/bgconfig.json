@@ -3,8 +3,8 @@
  "title": "Spermville",
  "tagline": "Eat. Evolve. Survive.",
  "packageName": "com.BatGizmoGames.DarwinsBlobs",
- "versionName": "1.1.12",
- "versionCode": 16,
+ "versionName": "1.1.15",
+ "versionCode": 19,
  "fontResource": "BGFonts/Sniglet-ExtraBold",
  "colorBg": "#0B1A14",
  "colorPanel": "#13291F",
@@ -14,32 +14,33 @@
  "colorTextDim": "#A8C7B6",
  "colorDanger": "#FF4D5E",
  "colorGood": "#5BE37D",
- "gpgsAppId": "",
+ "gpgsAppId": "296129156468",
  "currencyName": "DNA",
  "bestLabel": "BEST",
  "ads": {
-  "useTestIds": true,
-  "androidAppId": "",
+  "useTestIds": false,
+  "androidAppId": "ca-app-pub-8496907452551613~1489910018",
   "bannerId": "",
-  "interstitialId": "",
-  "rewardedId": "",
+  "interstitialId": "ca-app-pub-8496907452551613/9902431709",
+  "rewardedId": "ca-app-pub-8496907452551613/9466096241",
   "bannerEnabled": false,
   "firstInterstitialAfterRuns": 3,
   "interstitialEveryNRuns": 3,
-  "interstitialMinSeconds": 150,
+  "interstitialMinSeconds": 180,
   "noInterstitialAfterRewardedSeconds": 60,
   "testDeviceIds": []
  },
  "iap": {
   "premiumId": "premium",
   "coinPackId": "",
-  "coinPackAmount": 0
+  "coinPackAmount": 0,
+  "purchasesEnabled": false
  },
  "leaderboards": [
   {
    "id": "high_score",
    "name": "High Score",
-   "gpgsId": ""
+   "gpgsId": "CgkI9Kqxlc8IEAIQAA"
   }
  ],
  "achievements": [
@@ -57,7 +58,8 @@
    "desc": "Reach generation 5",
    "stat": "best_generation",
    "target": 5,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQBQ"
   },
   {
    "id": "gen_10",
@@ -65,7 +67,8 @@
    "desc": "Reach generation 10",
    "stat": "best_generation",
    "target": 10,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQCQ"
   },
   {
    "id": "gen_15",
@@ -73,7 +76,8 @@
    "desc": "Reach generation 15",
    "stat": "best_generation",
    "target": 15,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQFw"
   },
   {
    "id": "eat_1",
@@ -89,7 +93,8 @@
    "desc": "Eat 200 blobs",
    "stat": "blobs_eaten",
    "target": 200,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQGw"
   },
   {
    "id": "eat_2000",
@@ -97,7 +102,8 @@
    "desc": "Eat 2,000 blobs",
    "stat": "blobs_eaten",
    "target": 2000,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQKQ"
   },
   {
    "id": "food_1000",
@@ -105,7 +111,8 @@
    "desc": "Eat 1,000 nutrients",
    "stat": "food",
    "target": 1000,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQHQ"
   },
   {
    "id": "mut_25",
@@ -129,7 +136,8 @@
    "desc": "Score 15,000 in one run",
    "stat": "best_score",
    "target": 15000,
-   "rewardCoins": 50
+   "rewardCoins": 50,
+   "gpgsId": "CgkI9Kqxlc8IEAIQKg"
   },
   {
    "id": "runs_50",
@@ -160,7 +168,8 @@
    "artId": "between_two_blooms",
    "quote": "Two gardens share one safe path.",
    "rarity": "common",
-   "rewardCoins": 25
+   "rewardCoins": 25,
+   "gpgsId": "CgkI9Kqxlc8IEAIQIA"
   },
   {
    "id": "darwinblobs.mastery.follow_the_supper.v1",
@@ -180,7 +189,8 @@
    "artId": "follow_the_supper",
    "quote": "A moving feast still needs a direction.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQGA"
   },
   {
    "id": "darwinblobs.mastery.leave_the_crowded_plate.v1",
@@ -195,7 +205,8 @@
    "artId": "leave_the_crowded_plate",
    "quote": "The quiet plate feeds just as well.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQEw"
   },
   {
    "id": "darwinblobs.mastery.before_the_window_closes.v1",
@@ -215,7 +226,8 @@
    "artId": "before_the_window_closes",
    "quote": "The bloom has a second course.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQGQ"
   },
   {
    "id": "darwinblobs.mastery.upstream_mouth.v1",
@@ -235,7 +247,8 @@
    "artId": "upstream_mouth",
    "quote": "Let lunch come toward you.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQJw"
   },
   {
    "id": "darwinblobs.mastery.three_quiet_patches.v1",
@@ -250,7 +263,8 @@
    "artId": "three_quiet_patches",
    "quote": "Small meals make a long afternoon.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQHg"
   },
   {
    "id": "darwinblobs.mastery.refuge_pantry.v1",
@@ -270,7 +284,8 @@
    "artId": "refuge_pantry",
    "quote": "A good hiding place can also feed you.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQBg"
   },
   {
    "id": "darwinblobs.mastery.food_before_flight.v1",
@@ -290,7 +305,8 @@
    "artId": "food_before_flight",
    "quote": "Take the bite, then take the gap.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQIg"
   },
   {
    "id": "darwinblobs.mastery.straggler_catch.v1",
@@ -305,7 +321,8 @@
    "artId": "straggler_catch",
    "quote": "There is always one at the end of the line.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQCg"
   },
   {
    "id": "darwinblobs.mastery.split_the_school.v1",
@@ -320,7 +337,8 @@
    "artId": "split_the_school",
    "quote": "Make space before the bite.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQHw"
   },
   {
    "id": "darwinblobs.mastery.selected_mouthful.v1",
@@ -340,7 +358,8 @@
    "artId": "selected_mouthful",
    "quote": "Some neighbors are meant to be neighbors.",
    "rarity": "common",
-   "rewardCoins": 25
+   "rewardCoins": 25,
+   "gpgsId": "CgkI9Kqxlc8IEAIQFA"
   },
   {
    "id": "darwinblobs.mastery.after_the_lunge.v1",
@@ -360,7 +379,8 @@
    "artId": "after_the_lunge",
    "quote": "The lunge leaves a small answer.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQCA"
   },
   {
    "id": "darwinblobs.mastery.go_around_the_jaw.v1",
@@ -380,7 +400,8 @@
    "artId": "go_around_the_jaw",
    "quote": "Give the big mouth space.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQDQ"
   },
   {
    "id": "darwinblobs.mastery.predator_traffic.v1",
@@ -395,7 +416,8 @@
    "artId": "predator_traffic",
    "quote": "Two mouths can open one lane.",
    "rarity": "epic",
-   "rewardCoins": 100
+   "rewardCoins": 100,
+   "gpgsId": "CgkI9Kqxlc8IEAIQFQ"
   },
   {
    "id": "darwinblobs.mastery.ride_the_straggler.v1",
@@ -415,7 +437,8 @@
    "artId": "ride_the_straggler",
    "quote": "Follow the small wake.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQHA"
   },
   {
    "id": "darwinblobs.mastery.safe_return_of_the_shoal.v1",
@@ -430,7 +453,8 @@
    "artId": "safe_return_of_the_shoal",
    "quote": "Protect the path before you feed.",
    "rarity": "epic",
-   "rewardCoins": 100
+   "rewardCoins": 100,
+   "gpgsId": "CgkI9Kqxlc8IEAIQJQ"
   },
   {
    "id": "darwinblobs.mastery.across_the_slip.v1",
@@ -450,7 +474,8 @@
    "artId": "across_the_slip",
    "quote": "A running river still has two sides.",
    "rarity": "common",
-   "rewardCoins": 25
+   "rewardCoins": 25,
+   "gpgsId": "CgkI9Kqxlc8IEAIQEg"
   },
   {
    "id": "darwinblobs.mastery.turn_with_the_water.v1",
@@ -470,7 +495,8 @@
    "artId": "turn_with_the_water",
    "quote": "Wait until the river turns.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQDA"
   },
   {
    "id": "darwinblobs.mastery.drift_sideways.v1",
@@ -490,7 +516,8 @@
    "artId": "drift_sideways",
    "quote": "Push sideways when the water pulls.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQKA"
   },
   {
    "id": "darwinblobs.mastery.second_door.v1",
@@ -510,7 +537,8 @@
    "artId": "second_door",
    "quote": "One door is never the whole garden.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQIw"
   },
   {
    "id": "darwinblobs.mastery.look_back_from_refuge.v1",
@@ -530,7 +558,8 @@
    "artId": "look_back_from_refuge",
    "quote": "Safety starts after you turn the corner.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQEA"
   },
   {
    "id": "darwinblobs.mastery.leave_before_the_rush.v1",
@@ -550,7 +579,8 @@
    "artId": "leave_before_the_rush",
    "quote": "The glow is not a reason to stay.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQBw"
   },
   {
    "id": "darwinblobs.mastery.no_bite_taken.v1",
@@ -570,7 +600,8 @@
    "artId": "no_bite_taken",
    "quote": "Leave both hunters hungry.",
    "rarity": "epic",
-   "rewardCoins": 100
+   "rewardCoins": 100,
+   "gpgsId": "CgkI9Kqxlc8IEAIQIQ"
   },
   {
    "id": "darwinblobs.mastery.nourish_the_nursery.v1",
@@ -590,7 +621,8 @@
    "artId": "nourish_the_nursery",
    "quote": "Growth begins with a good meal.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQAg"
   },
   {
    "id": "darwinblobs.mastery.open_water_form.v1",
@@ -605,7 +637,8 @@
    "artId": "open_water_form",
    "quote": "Change shape to fit the water.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQGg"
   },
   {
    "id": "darwinblobs.mastery.hunter_frame.v1",
@@ -625,7 +658,8 @@
    "artId": "hunter_frame",
    "quote": "Strength works when it makes a little space.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQCw"
   },
   {
    "id": "darwinblobs.mastery.hold_through_growth.v1",
@@ -640,7 +674,8 @@
    "artId": "hold_through_growth",
    "quote": "The bloom is quick. The growth takes longer.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQDg"
   },
   {
    "id": "darwinblobs.mastery.new_shape_same_refuge.v1",
@@ -660,7 +695,8 @@
    "artId": "new_shape_same_refuge",
    "quote": "A familiar shelter can grow a new silhouette.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQFg"
   },
   {
    "id": "darwinblobs.mastery.two_ways_to_change.v1",
@@ -680,7 +716,8 @@
    "artId": "two_ways_to_change",
    "quote": "Leave one habitat ready for the next.",
    "rarity": "epic",
-   "rewardCoins": 100
+   "rewardCoins": 100,
+   "gpgsId": "CgkI9Kqxlc8IEAIQDw"
   },
   {
    "id": "darwinblobs.mastery.spend_the_right_moment.v1",
@@ -700,7 +737,8 @@
    "artId": "spend_the_right_moment",
    "quote": "Do not change shape until you have room.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQBA"
   },
   {
    "id": "darwinblobs.mastery.golden_passenger.v1",
@@ -715,7 +753,8 @@
    "artId": "golden_passenger",
    "quote": "The old one waits a little longer.",
    "rarity": "uncommon",
-   "rewardCoins": 40
+   "rewardCoins": 40,
+   "gpgsId": "CgkI9Kqxlc8IEAIQAw"
   },
   {
    "id": "darwinblobs.mastery.lantern_at_the_far_edge.v1",
@@ -730,7 +769,8 @@
    "artId": "lantern_at_the_far_edge",
    "quote": "The far light is worth a little drift.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQAQ"
   },
   {
    "id": "darwinblobs.mastery.shoal_reunion.v1",
@@ -750,7 +790,8 @@
    "artId": "shoal_reunion",
    "quote": "Leave the school room to find itself.",
    "rarity": "rare",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQEQ"
   },
   {
    "id": "darwinblobs.mastery.quiet_ancient_refuge.v1",
@@ -765,7 +806,8 @@
    "artId": "quiet_ancient_refuge",
    "quote": "The oldest guard leaves one approach open.",
    "rarity": "epic",
-   "rewardCoins": 100
+   "rewardCoins": 100,
+   "gpgsId": "CgkI9Kqxlc8IEAIQJg"
   },
   {
    "id": "darwinblobs.mastery.the_tide_remembers.v1",
@@ -789,7 +831,8 @@
    "artId": "the_tide_remembers",
    "quote": "See what comes back with the water.",
    "rarity": "legendary",
-   "rewardCoins": 60
+   "rewardCoins": 60,
+   "gpgsId": "CgkI9Kqxlc8IEAIQJA"
   }
  ],
  "missions": [
@@ -949,5 +992,9 @@
   }
  ],
  "iconPath": "Assets/Textures/bg_icon.png",
- "fontBodyResource": "BGFonts/FiraSans-SemiBold"
+ "fontBodyResource": "BGFonts/FiraSans-SemiBold",
+ "production": true,
+ "firebaseProjectId": "batgizmo-spermville",
+ "privacyUrl": "https://batgizmo-spermville.web.app/privacy-policy/",
+ "publisherUrl": "https://batgizmo-spermville.web.app"
 }

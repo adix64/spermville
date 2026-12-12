@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "296129156468",
+    "project_id": "batgizmo-spermville",
+    "storage_bucket": "batgizmo-spermville.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:296129156468:android:bab5669e048bf198bf0821",
+        "android_client_info": {
+          "package_name": "com.BatGizmoGames.DarwinsBlobs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTmNp5CJb2vyMrUZZFiREBhN_JTmmEHx4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

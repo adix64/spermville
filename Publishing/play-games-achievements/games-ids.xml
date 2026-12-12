@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Google Play game services IDs. Save this file as res/values/games-ids.xml in your project.-->
+<resources>
+  <!--app_id-->
+  <string name="app_id" translatable="false">296129156468</string>
+  <!--package_name-->
+  <string name="package_name" translatable="false"></string>
+  <!--achievement Survival of the Fittest-->
+  <string name="achievement_survival_of_the_fittest" translatable="false">CgkI9Kqxlc8IEAIQBQ</string>
+  <!--achievement Apex Organism-->
+  <string name="achievement_apex_organism" translatable="false">CgkI9Kqxlc8IEAIQCQ</string>
+  <!--achievement Origin of Species-->
+  <string name="achievement_origin_of_species" translatable="false">CgkI9Kqxlc8IEAIQFw</string>
+  <!--achievement Food Chain Climber-->
+  <string name="achievement_food_chain_climber" translatable="false">CgkI9Kqxlc8IEAIQGw</string>
+  <!--achievement Primordial Glutton-->
+  <string name="achievement_primordial_glutton" translatable="false">CgkI9Kqxlc8IEAIQKQ</string>
+  <!--achievement Grazer-->
+  <string name="achievement_grazer" translatable="false">CgkI9Kqxlc8IEAIQHQ</string>
+  <!--achievement Dominant Species-->
+  <string name="achievement_dominant_species" translatable="false">CgkI9Kqxlc8IEAIQKg</string>
+  <!--achievement Between Two Blooms-->
+  <string name="achievement_between_two_blooms" translatable="false">CgkI9Kqxlc8IEAIQIA</string>
+  <!--achievement Follow the Supper-->
+  <string name="achievement_follow_the_supper" translatable="false">CgkI9Kqxlc8IEAIQGA</string>
+  <!--achievement Leave the Crowded Plate-->
+  <string name="achievement_leave_the_crowded_plate" translatable="false">CgkI9Kqxlc8IEAIQEw</string>
+  <!--achievement Before the Window Closes-->
+  <string name="achievement_before_the_window_closes" translatable="false">CgkI9Kqxlc8IEAIQGQ</string>
+  <!--achievement Upstream Mouth-->
+  <string name="achievement_upstream_mouth" translatable="false">CgkI9Kqxlc8IEAIQJw</string>
+  <!--achievement Three Quiet Patches-->
+  <string name="achievement_three_quiet_patches" translatable="false">CgkI9Kqxlc8IEAIQHg</string>
+  <!--achievement Refuge Pantry-->
+  <string name="achievement_refuge_pantry" translatable="false">CgkI9Kqxlc8IEAIQBg</string>
+  <!--achievement Food Before Flight-->
+  <string name="achievement_food_before_flight" translatable="false">CgkI9Kqxlc8IEAIQIg</string>
+  <!--achievement Straggler Catch-->
+  <string name="achievement_straggler_catch" translatable="false">CgkI9Kqxlc8IEAIQCg</string>
+  <!--achievement Split the School-->
+  <string name="achievement_split_the_school" translatable="false">CgkI9Kqxlc8IEAIQHw</string>
+  <!--achievement Selected Mouthful-->
+  <string name="achievement_selected_mouthful" translatable="false">CgkI9Kqxlc8IEAIQFA</string>
+  <!--achievement After the Lunge-->
+  <string name="achievement_after_the_lunge" translatable="false">CgkI9Kqxlc8IEAIQCA</string>
+  <!--achievement Go Around the Jaw-->
+  <string name="achievement_go_around_the_jaw" translatable="false">CgkI9Kqxlc8IEAIQDQ</string>
+  <!--achievement Predator Traffic-->
+  <string name="achievement_predator_traffic" translatable="false">CgkI9Kqxlc8IEAIQFQ</string>
+  <!--achievement Ride the Straggler-->
+  <string name="achievement_ride_the_straggler" translatable="false">CgkI9Kqxlc8IEAIQHA</string>
+  <!--achievement Safe Return of the Shoal-->
+  <string name="achievement_safe_return_of_the_shoal" translatable="false">CgkI9Kqxlc8IEAIQJQ</string>
+  <!--achievement Across the Slip-->
+  <string name="achievement_across_the_slip" translatable="false">CgkI9Kqxlc8IEAIQEg</string>
+  <!--achievement Turn With the Water-->
+  <string name="achievement_turn_with_the_water" translatable="false">CgkI9Kqxlc8IEAIQDA</string>
+  <!--achievement Drift Sideways-->
+  <string name="achievement_drift_sideways" translatable="false">CgkI9Kqxlc8IEAIQKA</string>
+  <!--achievement Second Door-->
+  <string name="achievement_second_door" translatable="false">CgkI9Kqxlc8IEAIQIw</string>
+  <!--achievement Look Back from Refuge-->
+  <string name="achievement_look_back_from_refuge" translatable="false">CgkI9Kqxlc8IEAIQEA</string>
+  <!--achievement Leave Before the Rush-->
+  <string name="achievement_leave_before_the_rush" translatable="false">CgkI9Kqxlc8IEAIQBw</string>
+  <!--achievement No Bite Taken-->
+  <string name="achievement_no_bite_taken" translatable="false">CgkI9Kqxlc8IEAIQIQ</string>
+  <!--achievement Nourish the Nursery-->
+  <string name="achievement_nourish_the_nursery" translatable="false">CgkI9Kqxlc8IEAIQAg</string>
+  <!--achievement Open Water Form-->
+  <string name="achievement_open_water_form" translatable="false">CgkI9Kqxlc8IEAIQGg</string>
+  <!--achievement Hunter Frame-->
+  <string name="achievement_hunter_frame" translatable="false">CgkI9Kqxlc8IEAIQCw</string>
+  <!--achievement Hold Through Growth-->
+  <string name="achievement_hold_through_growth" translatable="false">CgkI9Kqxlc8IEAIQDg</string>
+  <!--achievement New Shape Same Refuge-->
+  <string name="achievement_new_shape_same_refuge" translatable="false">CgkI9Kqxlc8IEAIQFg</string>
+  <!--achievement Two Ways to Change-->
+  <string name="achievement_two_ways_to_change" translatable="false">CgkI9Kqxlc8IEAIQDw</string>
+  <!--achievement Spend the Right Moment-->
+  <string name="achievement_spend_the_right_moment" translatable="false">CgkI9Kqxlc8IEAIQBA</string>
+  <!--achievement Golden Passenger-->
+  <string name="achievement_golden_passenger" translatable="false">CgkI9Kqxlc8IEAIQAw</string>
+  <!--achievement Lantern at the Far Edge-->
+  <string name="achievement_lantern_at_the_far_edge" translatable="false">CgkI9Kqxlc8IEAIQAQ</string>
+  <!--achievement Shoal Reunion-->
+  <string name="achievement_shoal_reunion" translatable="false">CgkI9Kqxlc8IEAIQEQ</string>
+  <!--achievement Quiet Ancient Refuge-->
+  <string name="achievement_quiet_ancient_refuge" translatable="false">CgkI9Kqxlc8IEAIQJg</string>
+  <!--achievement The Tide Remembers-->
+  <string name="achievement_the_tide_remembers" translatable="false">CgkI9Kqxlc8IEAIQJA</string>
+  <!--leaderboard High Score-->
+  <string name="leaderboard_high_score" translatable="false">CgkI9Kqxlc8IEAIQAA</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.batgizmo.playgames">
+  <application>
+    <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="\u003296129156468" />
+    <meta-data android:name="com.google.android.gms.games.unityVersion" android:value="\u0032.3.0" />
+    <activity android:name="com.google.games.bridge.NativeBridgeActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+  </application>
+</manifest>

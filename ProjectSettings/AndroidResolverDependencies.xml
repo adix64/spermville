@@ -4,13 +4,27 @@
     <package>androidx.fragment:fragment:1.7.1</package>
     <package>androidx.lifecycle:lifecycle-process:2.6.2</package>
     <package>com.google.android.gms:play-services-ads:25.5.0</package>
+    <package>com.google.android.gms:play-services-base:18.11.1</package>
     <package>com.google.android.gms:play-services-games-v2:22.1.0</package>
     <package>com.google.android.gms:play-services-nearby:18.5.0</package>
     <package>com.google.android.ump:user-messaging-platform:4.0.0</package>
+    <package>com.google.firebase:firebase-analytics:24.0.0</package>
+    <package>com.google.firebase:firebase-analytics-unity:14.2.0</package>
+    <package>com.google.firebase:firebase-app-unity:14.2.0</package>
+    <package>com.google.firebase:firebase-common:23.0.0</package>
+    <package>com.google.firebase:firebase-crashlytics-ndk:21.1.0</package>
+    <package>com.google.firebase:firebase-crashlytics-unity:14.2.0</package>
   </packages>
-  <files />
+  <files>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.aar</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/14.2.0/firebase-analytics-unity-14.2.0.pom</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.aar</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-app-unity/14.2.0/firebase-app-unity-14.2.0.pom</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/14.2.0/firebase-crashlytics-unity-14.2.0.aar</file>
+    <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-crashlytics-unity/14.2.0/firebase-crashlytics-unity-14.2.0.pom</file>
+  </files>
   <settings>
-    <setting name="androidAbis" value="arm64-v8a,x86_64" />
+    <setting name="androidAbis" value="arm64-v8a,armeabi-v7a" />
     <setting name="bundleId" value="com.BatGizmoGames.DarwinsBlobs" />
     <setting name="gradleBuildEnabled" value="True" />
     <setting name="gradlePropertiesTemplateEnabled" value="True" />

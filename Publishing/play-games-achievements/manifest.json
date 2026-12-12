@@ -1,0 +1,338 @@
+[
+  {
+    "localId": "gen_5",
+    "name": "Survival of the Fittest",
+    "icon": "gen_5.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "gen_10",
+    "name": "Apex Organism",
+    "icon": "gen_10.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "gen_15",
+    "name": "Origin of Species",
+    "icon": "gen_15.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "eat_200",
+    "name": "Food Chain Climber",
+    "icon": "eat_200.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "eat_2000",
+    "name": "Primordial Glutton",
+    "icon": "eat_2000.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "food_1000",
+    "name": "Grazer",
+    "icon": "food_1000.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "score_15000",
+    "name": "Dominant Species",
+    "icon": "score_15000.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\DiscoveryArt.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.between_two_blooms.v1",
+    "name": "Between Two Blooms",
+    "icon": "darwinblobs.mastery.between_two_blooms.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\between_two_blooms.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.follow_the_supper.v1",
+    "name": "Follow the Supper",
+    "icon": "darwinblobs.mastery.follow_the_supper.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\follow_the_supper.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.leave_the_crowded_plate.v1",
+    "name": "Leave the Crowded Plate",
+    "icon": "darwinblobs.mastery.leave_the_crowded_plate.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\leave_the_crowded_plate.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.before_the_window_closes.v1",
+    "name": "Before the Window Closes",
+    "icon": "darwinblobs.mastery.before_the_window_closes.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\before_the_window_closes.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.upstream_mouth.v1",
+    "name": "Upstream Mouth",
+    "icon": "darwinblobs.mastery.upstream_mouth.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\upstream_mouth.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.three_quiet_patches.v1",
+    "name": "Three Quiet Patches",
+    "icon": "darwinblobs.mastery.three_quiet_patches.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\three_quiet_patches.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.refuge_pantry.v1",
+    "name": "Refuge Pantry",
+    "icon": "darwinblobs.mastery.refuge_pantry.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\refuge_pantry.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.food_before_flight.v1",
+    "name": "Food Before Flight",
+    "icon": "darwinblobs.mastery.food_before_flight.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\food_before_flight.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.straggler_catch.v1",
+    "name": "Straggler Catch",
+    "icon": "darwinblobs.mastery.straggler_catch.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\straggler_catch.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.split_the_school.v1",
+    "name": "Split the School",
+    "icon": "darwinblobs.mastery.split_the_school.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\split_the_school.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.selected_mouthful.v1",
+    "name": "Selected Mouthful",
+    "icon": "darwinblobs.mastery.selected_mouthful.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\selected_mouthful.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.after_the_lunge.v1",
+    "name": "After the Lunge",
+    "icon": "darwinblobs.mastery.after_the_lunge.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\after_the_lunge.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.go_around_the_jaw.v1",
+    "name": "Go Around the Jaw",
+    "icon": "darwinblobs.mastery.go_around_the_jaw.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\go_around_the_jaw.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.predator_traffic.v1",
+    "name": "Predator Traffic",
+    "icon": "darwinblobs.mastery.predator_traffic.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\predator_traffic.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.ride_the_straggler.v1",
+    "name": "Ride the Straggler",
+    "icon": "darwinblobs.mastery.ride_the_straggler.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\ride_the_straggler.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.safe_return_of_the_shoal.v1",
+    "name": "Safe Return of the Shoal",
+    "icon": "darwinblobs.mastery.safe_return_of_the_shoal.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\safe_return_of_the_shoal.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.across_the_slip.v1",
+    "name": "Across the Slip",
+    "icon": "darwinblobs.mastery.across_the_slip.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\across_the_slip.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.turn_with_the_water.v1",
+    "name": "Turn With the Water",
+    "icon": "darwinblobs.mastery.turn_with_the_water.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\turn_with_the_water.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.drift_sideways.v1",
+    "name": "Drift Sideways",
+    "icon": "darwinblobs.mastery.drift_sideways.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\drift_sideways.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.second_door.v1",
+    "name": "Second Door",
+    "icon": "darwinblobs.mastery.second_door.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\second_door.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.look_back_from_refuge.v1",
+    "name": "Look Back from Refuge",
+    "icon": "darwinblobs.mastery.look_back_from_refuge.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\look_back_from_refuge.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.leave_before_the_rush.v1",
+    "name": "Leave Before the Rush",
+    "icon": "darwinblobs.mastery.leave_before_the_rush.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\leave_before_the_rush.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.no_bite_taken.v1",
+    "name": "No Bite Taken",
+    "icon": "darwinblobs.mastery.no_bite_taken.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\no_bite_taken.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.nourish_the_nursery.v1",
+    "name": "Nourish the Nursery",
+    "icon": "darwinblobs.mastery.nourish_the_nursery.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\nourish_the_nursery.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.open_water_form.v1",
+    "name": "Open Water Form",
+    "icon": "darwinblobs.mastery.open_water_form.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\open_water_form.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.hunter_frame.v1",
+    "name": "Hunter Frame",
+    "icon": "darwinblobs.mastery.hunter_frame.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\hunter_frame.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.hold_through_growth.v1",
+    "name": "Hold Through Growth",
+    "icon": "darwinblobs.mastery.hold_through_growth.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\hold_through_growth.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.new_shape_same_refuge.v1",
+    "name": "New Shape Same Refuge",
+    "icon": "darwinblobs.mastery.new_shape_same_refuge.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\new_shape_same_refuge.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.two_ways_to_change.v1",
+    "name": "Two Ways to Change",
+    "icon": "darwinblobs.mastery.two_ways_to_change.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\two_ways_to_change.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.spend_the_right_moment.v1",
+    "name": "Spend the Right Moment",
+    "icon": "darwinblobs.mastery.spend_the_right_moment.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\spend_the_right_moment.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.golden_passenger.v1",
+    "name": "Golden Passenger",
+    "icon": "darwinblobs.mastery.golden_passenger.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\golden_passenger.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.lantern_at_the_far_edge.v1",
+    "name": "Lantern at the Far Edge",
+    "icon": "darwinblobs.mastery.lantern_at_the_far_edge.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\lantern_at_the_far_edge.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.shoal_reunion.v1",
+    "name": "Shoal Reunion",
+    "icon": "darwinblobs.mastery.shoal_reunion.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\shoal_reunion.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.quiet_ancient_refuge.v1",
+    "name": "Quiet Ancient Refuge",
+    "icon": "darwinblobs.mastery.quiet_ancient_refuge.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\quiet_ancient_refuge.png",
+    "type": "standard",
+    "points": 10
+  },
+  {
+    "localId": "darwinblobs.mastery.the_tide_remembers.v1",
+    "name": "The Tide Remembers",
+    "icon": "darwinblobs.mastery.the_tide_remembers.v1.png",
+    "source": "D:\\BatGizmoGames\\DarwinBlobs\\Assets\\Resources\\AchievementArt\\the_tide_remembers.png",
+    "type": "standard",
+    "points": 10
+  }
+]
