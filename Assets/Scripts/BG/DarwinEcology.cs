@@ -30,7 +30,7 @@ public partial class DarwinGame
     static readonly string[] HabitatKeys = { "nursery", "bloom", "current", "hunters", "shoal", "refuge" };
     static readonly string[] HabitatNames = { "THE GLASS NURSERY", "LANTERN BLOOM", "THE SLIPSTREAM", "THE AMBUSH GARDEN", "THE GREAT MIGRATION", "TWILIGHT REFUGE" };
     static readonly string[] HabitatHints = {
-        "Eat green. Flee red. Follow your curiosity.", "Rich feeding patches attract hungry neighbours.",
+        "Eat smaller blobs. Avoid larger ones.", "Rich feeding patches attract hungry neighbours.",
         "Ride the current. Cross it to escape.", "Amber hunters wind up, then strike straight.",
         "Split the shoal. Catch the stragglers.", "Still hunters guard rich feeding grounds."
     };

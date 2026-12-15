@@ -99,8 +99,12 @@ public partial class DarwinGame : BGGame
     public float DiagnosticMinimumStageSeconds => MinimumStageSeconds;
     public float DiagnosticSwimSpeed => BaseSpeed(player.size) * (1 + .15f * Lv("flagella"));
     float MinimumStageSeconds => SpermvilleEcologyPlan.AdaptationSeconds(gen);
-    bool EvolutionReady => playing && !choosing && !evolutionCommitted && player.alive
-        && genAge >= MinimumStageSeconds && player.size >= targetSize && ObjectiveReady && !MealsInProgress;
+    bool EvolutionGoalsMet => playing && !choosing && !evolutionCommitted && player.alive
+        && genAge >= MinimumStageSeconds && player.size >= targetSize && ObjectiveReady;
+    bool EvolutionReady => EvolutionGoalsMet && !MealsInProgress;
+    // Once the last goal is met, finish existing bites before changing the view.
+    // New background feeding could otherwise postpone evolution indefinitely.
+    bool SettlingEvolution => seededEcology == null && EvolutionGoalsMet;
     bool MealsInProgress
     {
         get { if (player.engulfMeal != null) return true; foreach (var n in npcs) if (n.engulfMeal != null) return true; return false; }
@@ -371,6 +375,8 @@ public partial class DarwinGame : BGGame
         if (flow != null) flow.HideHand();
         if (!wasSeeded) BGSave.Flush();
     }
+    public override string LossHint(string reason) => reason == "eaten" ? BGLoc.T("loss_eaten", "Eat smaller prey. Keep your distance from larger blobs.") : BGLoc.T("loss_starved", "The generation clock ran out. Grow, finish the habitat goal and survive the adaptation time.");
+    public override string ContinueDescription => BGLoc.T("continue_benefit", "Keep growth · at least 25 seconds · clear nearby threats");
     public override string GameOverTitle => BGLoc.T("extinct", "EXTINCT!");
     public override string ResultsExtra() => BGLoc.F("dar_results", "Generation {0}  •  Blobs eaten {1}  •  Size {2}", gen, eaten, (player.size * lineageScale).ToString("0.0"));
     public override void SetPaused(bool p)
@@ -383,11 +389,6 @@ public partial class DarwinGame : BGGame
         if (p) { drag = false; inputDir = botDir = Vector3.zero; }
         Time.timeScale = p || choosing ? 0 : 1;
         if (flow != null) { if (p) flow.HideHand(); else { tutAvoidShown = false; tutGrowShown = false; } }
-        if (!p && choosing && cardLayer && flow != null && flow.Is(3))
-        {
-            var first = cardLayer.GetComponentInChildren<Button>();
-            if (first) flow.Show(BGHand.Tap(cardLayer, () => RectTransformUtility.WorldToScreenPoint(null, first.transform.position), BGLoc.T("tut_dar_mutate", "Choose your next mutation!")));
-        }
     }
     int Lv(string id) { foreach (var m in muts) if (m.id == id) return m.lv; return 0; }
 
@@ -500,7 +501,8 @@ public partial class DarwinGame : BGGame
             microcosm.Tick(dt);
         }
         if (!live || !playing) return;
-        genT -= dt; runAge += dt;
+        if ((flow == null || flow.Step >= 3) && !SettlingEvolution) genT -= dt;
+        runAge += dt;
         // tutorial steps
         UpdateTutorial(dt);
         if (seededEcology != null && seededActiveSeconds > SpermvilleEcologyPlan.RunLimit)
@@ -548,14 +550,14 @@ public partial class DarwinGame : BGGame
             flow.Show(BGHand.Drag(BGShell.I.Hud,
                 BGHand.AtWorld(player.t, cam),
                 foodAnchor,
-                BGLoc.T("tut_dar_swim", "Drag to swim!")));
+                BGLoc.T("tut_dar_swim", "Drag to swim!")).SetCaptionViewport(.5f, .22f));
         }
         else if (flow.Is(0) && inputDir.sqrMagnitude > 0.3f && flow.Hand != null && flow.Hand.Age > 1.2f)
         {
             flow.Complete(); BGSave.Flush();
         }
 
-        // Step 1: eat a green/smaller blob – shown when one is nearby
+        // Step 1: eat a smaller blob – shown when one is nearby
         if (flow.NeedsShow(1))
         {
             B prey = NearestPrey();
@@ -563,7 +565,7 @@ public partial class DarwinGame : BGGame
             {
                 flow.Show(BGHand.Tap(BGShell.I.Hud,
                     BGHand.AtWorld(prey.t, cam),
-                    BGLoc.T("tut_dar_eat", "Eat green blobs!")));
+                    BGLoc.T("tut_dar_eat", "Eat smaller blobs")).CaptionOnly().SetCaptionViewport(.5f, .22f));
             }
         }
         else if (flow.Is(1) && eaten > 0 && flow.Hand != null && flow.Hand.Age > 1.2f)
@@ -571,7 +573,7 @@ public partial class DarwinGame : BGGame
             flow.Complete(); BGSave.Flush();
         }
 
-        // Step 2: avoid red/bigger blobs – shown when a predator first gets close
+        // Step 2: avoid larger blobs – shown when a predator first gets close
         if (flow.NeedsShow(2) && !tutAvoidShown)
         {
             B predator = NearestPredator();
@@ -581,7 +583,7 @@ public partial class DarwinGame : BGGame
                 tutorialPredator = predator; avoidStartDistance = (predator.t.position - player.t.position).magnitude;
                 flow.Show(BGHand.Tap(BGShell.I.Hud,
                     BGHand.AtWorld(predator.t, cam),
-                    BGLoc.T("tut_dar_avoid", "Flee red blobs!")));
+                    BGLoc.T("tut_dar_avoid", "Swim away from larger blobs")).CaptionOnly().SetCaptionViewport(.5f, .22f));
             }
         }
         else if (flow.Is(2) && flow.Hand != null && flow.Hand.Age > 1.2f && tutorialPredator != null && inputDir.sqrMagnitude > .1f && (tutorialPredator.t.position - player.t.position).magnitude > avoidStartDistance + .8f)
@@ -598,7 +600,13 @@ public partial class DarwinGame : BGGame
             if (growBar != null)
                 flow.Show(BGHand.Tap(BGShell.I.Hud,
                     () => RectTransformUtility.WorldToScreenPoint(null, growBar.transform.position),
-                    BGLoc.T("tut_dar_grow", "Fill bar to evolve!")));
+                    BGLoc.T("tut_dar_grow", "Fill bar to evolve!")).CaptionOnly());
+        }
+
+        if (flow.Is(3) && flow.Hand)
+        {
+            flow.Hand.SetCaptionViewport(.5f, .22f);
+            if (flow.Hand.Age > 4f || player.size >= targetSize) flow.HideHand();
         }
 
         // Hide hand on pause
@@ -698,7 +706,7 @@ public partial class DarwinGame : BGGame
     void Interact(B n, float d)
     {
         float touch = SpermvilleEcologyPlan.ContactRadius(player.size, n.size);
-        if (!playing || !player.alive || !n.alive || d > touch + .025f) return;
+        if (!playing || !player.alive || !n.alive || d > touch + .025f || SettlingEvolution) return;
         if (CanSwallow(player, n))
         {
             Grow(player, SpermvilleEcologyPlan.PreyArea(n.size, gen, Lv("metab"))); eaten++;
@@ -714,7 +722,7 @@ public partial class DarwinGame : BGGame
         }
         else if (CanSwallow(n, player))
         {
-            if (graceT > 0 || LearningFirstGeneration && genAge < 30f)
+            if (graceT > 0 || LearningFirstGeneration)
             {
                 // A new player gets one brief learning window to perform the real escape
                 // and mutation actions. Completed onboarding never receives this grace.
@@ -742,6 +750,7 @@ public partial class DarwinGame : BGGame
 
     void FeedNpcPair(B a, B b)
     {
+        if (SettlingEvolution) return;
         if (CanSwallow(a, b)) { Grow(a, SpermvilleEcologyPlan.PreyArea(b.size, gen, 0)); Swallow(a, b); }
         else if (CanSwallow(b, a)) { Grow(b, SpermvilleEcologyPlan.PreyArea(a.size, gen, 0)); Swallow(b, a); }
     }
@@ -846,25 +855,20 @@ public partial class DarwinGame : BGGame
             var forecast = BGUI.Label(cardLayer, BGLoc.T("eco_next", "NEXT") + ": " + HabitatName(next) + "\n" + HabitatHint(next), 30, BGUI.Accent2);
             BGUI.Place(forecast.rectTransform, new Vector2(.5f, .5f), new Vector2(980, 130), new Vector2(0, -410));
         }
-        RectTransform firstCard = null;
         for (int i = 0; i < pick.Count; i++)
         {
             var m = pick[i]; float x = (i - (pick.Count - 1) * 0.5f) * 340f;
             var b = BGUI.Button(cardLayer, "", BGUI.PanelCol, () => Choose(m), new Vector2(310, 560)); var r = (RectTransform)b.transform;
             BGUI.Place(r, new Vector2(.5f, .5f), new Vector2(310, 560), new Vector2(x, -20)); var body = r.Find("Body");
             var ic = BGUI.Img(body, m.icon, BGUI.Accent2); BGUI.Place(ic.rectTransform, new Vector2(.5f, 1), new Vector2(140, 140), new Vector2(0, -50), new Vector2(.5f, 1));
-            var n = BGUI.Label(body, BGLoc.T("mut_" + m.id, m.name), 44, Color.white); BGUI.Place(n.rectTransform, new Vector2(.5f, 1), new Vector2(280, 120), new Vector2(0, -210), new Vector2(.5f, 1));
-            var d = BGUI.Label(body, BGLoc.T("mutd_" + m.id, m.desc), 34, BGUI.TextDim); BGUI.Place(d.rectTransform, new Vector2(.5f, 1), new Vector2(270, 170), new Vector2(0, -330), new Vector2(.5f, 1));
+            var n = BGUI.Label(body, BGLoc.T("mut_" + m.id, m.name), 44, Color.white); BGUI.Place(n.rectTransform, new Vector2(.5f, 1), new Vector2(280, 110), new Vector2(0, -192), new Vector2(.5f, 1));
+            var d = BGUI.Label(body, BGLoc.T("mutd_" + m.id, m.desc), 34, BGUI.TextDim); BGUI.Place(d.rectTransform, new Vector2(.5f, 1), new Vector2(270, 148), new Vector2(0, -310), new Vector2(.5f, 1));
+            n.enableAutoSizing = d.enableAutoSizing = true;
+            n.fontSizeMin = 29; n.fontSizeMax = 44; d.fontSizeMin = 24; d.fontSizeMax = 34;
             var lv = BGUI.Label(body, "Lv " + (m.lv + 1) + " / " + m.max, 32, BGUI.Accent); BGUI.Place(lv.rectTransform, new Vector2(.5f, 0), new Vector2(280, 60), new Vector2(0, 30), new Vector2(.5f, 0));
             r.localScale = Vector3.zero; var rr = r; BGTween.Run(0.35f, k => { if (rr) rr.localScale = Vector3.one * k; }, Ease.OutBack, null, 0.1f + i * 0.08f);
-            if (i == 0) firstCard = r;
         }
-        if (firstCard && flow != null && flow.Is(3))
-        {
-            flow.HideHand();
-            // Add the hand after every card, so later cards cannot cover its caption.
-            flow.Show(BGHand.Tap(cardLayer, () => RectTransformUtility.WorldToScreenPoint(null, firstCard.position), BGLoc.T("tut_dar_mutate", "Choose your next mutation!")));
-        }
+        if (flow != null && flow.Is(3)) flow.HideHand();
         int choiceEpoch = worldEpoch; var choiceLayer = cardLayer;
         if (botActive && seededEcology == null) BGTween.Delay(1.5f, () => { if (worldEpoch == choiceEpoch && cardLayer == choiceLayer && choosing && pick.Count > 0) Choose(pick[0]); });
     }
@@ -944,7 +948,7 @@ public partial class DarwinGame : BGGame
         string gt = BGLoc.F("gen_n", "GENERATION {0}", gen); if (cachedGenText != gt) { cachedGenText = gt; genLabel.text = gt; }
         growBar.fillAmount = Mathf.Clamp01((player.size - startSize) / Mathf.Max(0.01f, targetSize - startSize));
         sizeLabel.text = player.size >= targetSize && (!ObjectiveReady || genAge < MinimumStageSeconds)
-            ? BGLoc.T("eco_adapt", "ADAPT") : BGLoc.T("evolve_bar", "EVOLVE");
+            ? (genAge < MinimumStageSeconds ? BGLoc.F("eco_adapt_timer", "ADAPT · {0}s", Mathf.CeilToInt(MinimumStageSeconds - genAge)) : BGLoc.T("eco_finish_goal", "FINISH GOAL")) : BGLoc.T("evolve_bar", "EVOLVE");
         timeBar.fillAmount = genT / genLen; timeBar.color = genT < 10 ? BGUI.Danger : BGUI.Accent2;
         if (cachedScore != BGRun.Score) { cachedScore = BGRun.Score; scoreT.text = BGUI.Num(cachedScore); }
         if (cachedCoins != BGRun.Coins) { cachedCoins = BGRun.Coins; coinsT.text = cachedCoins.ToString(); }

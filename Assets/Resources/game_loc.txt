@@ -18,7 +18,7 @@ disc_branching_tease	Choose 3 mutations across your lineages.	Elige 3 mutaciones
 disc_branching_quote	Nature keeps no single recipe.	La naturaleza no tiene una sola receta.	A natureza não usa uma única receita.	La nature n'a pas qu'une recette.	Die Natur kennt mehr als ein Rezept.
 disc_branching_reward	60 DNA	60 DNA	60 DNA	60 DNA	60 DNA
 disc_garden_title	The Living Garden	El jardín viviente	O jardim vivo	Le jardin vivant	Der lebende Garten
-disc_garden_tease	Eat 120 nutrients; small meals add up.	Come 120 nutrientes; todo bocado cuenta.	Coma 120 nutrientes; cada bocado conta.	Mange 120 nutriments ; chaque bouchée compte.	Friss 120 Nährstoffe; jeder Bissen zählt.
+disc_garden_tease	Eat 350 nutrients; small meals add up.	Come 350 nutrientes; todo bocado cuenta.	Coma 350 nutrientes; cada bocado conta.	Mange 350 nutriments ; chaque bouchée compte.	Friss 350 Nährstoffe; jeder Bissen zählt.
 disc_garden_quote	Even giants owe a debt to crumbs.	Hasta los gigantes deben algo a las migas.	Até gigantes devem algo às migalhas.	Même les géants doivent tout aux miettes.	Auch Riesen verdanken den Krümeln etwas.
 disc_garden_reward	90 DNA	90 DNA	90 DNA	90 DNA	90 DNA
 disc_blue_lineage_title	Beyond the Green Water	Más allá del agua verde	Além da água verde	Au-delà des eaux vertes	Jenseits des grünen Wassers
@@ -26,11 +26,11 @@ disc_blue_lineage_tease	Reach generation 4 to discover Sky Jelly.	Llega a la gen
 disc_blue_lineage_quote	Your ancestors never saw this colour.	Tus ancestros nunca vieron este color.	Seus ancestrais nunca viram esta cor.	Tes ancêtres n'ont jamais vu cette couleur.	Deine Vorfahren sahen diese Farbe nie.
 disc_blue_lineage_reward	Sky Jelly	Cosmético: Sky Jelly	Cosmético: Sky Jelly	Apparence : Sky Jelly	Stil: Sky Jelly
 disc_food_web_title	Threads in the Food Web	Hilos de la cadena	Fios da cadeia	Les fils du vivant	Fäden im Nahrungsnetz
-disc_food_web_tease	Eat 40 blobs across your lineages.	Come 40 blobs entre tus linajes.	Coma 40 blobs entre suas linhagens.	Mange 40 blobs au fil des lignées.	Friss über deine Linien hinweg 40 Blobs.
+disc_food_web_tease	Eat 120 blobs across your lineages.	Come 120 blobs entre tus linajes.	Coma 120 blobs entre suas linhagens.	Mange 120 blobs au fil des lignées.	Friss über deine Linien hinweg 120 Blobs.
 disc_food_web_quote	Every hunter was somebody's breakfast.	Todo cazador fue desayuno de alguien.	Todo caçador já foi o café de alguém.	Tout chasseur fut le repas d'un autre.	Jeder Jäger war einmal jemandes Frühstück.
 disc_food_web_reward	120 DNA	120 DNA	120 DNA	120 DNA	120 DNA
 disc_many_futures_title	A Pocketful of Futures	Un puñado de futuros	Um punhado de futuros	Une poignée d'avenirs	Eine Tasche voller Zukunft
-disc_many_futures_tease	Choose 12 mutations; keep evolution curious.	Elige 12 mutaciones y sigue explorando.	Escolha 12 mutações e continue explorando.	Choisis 12 mutations et reste curieux.	Wähle 12 Mutationen und bleibe neugierig.
+disc_many_futures_tease	Choose 24 mutations; keep evolution curious.	Elige 24 mutaciones y sigue explorando.	Escolha 24 mutações e continue explorando.	Choisis 24 mutations et reste curieux.	Wähle 24 Mutationen und bleibe neugierig.
 disc_many_futures_quote	The family tree has room to wander.	El árbol familiar aún puede ramificarse.	A árvore da família ainda pode crescer.	L'arbre familial peut encore s'étendre.	Der Stammbaum hat noch Platz zum Wachsen.
 disc_many_futures_reward	180 DNA	180 DNA	180 DNA	180 DNA	180 DNA
 achq_gen_2	A first tomorrow is still a revolution.
@@ -50,7 +50,7 @@ title	Spermville	Spermville	Spermville	Spermville	Spermville
 tagline	Eat. Evolve. Survive.	Come. Evoluciona. Sobrevive.	Coma. Evolua. Sobreviva.	Mange. Évolue. Survis.	Fressen. Entwickeln. Überleben.
 extinct	EXTINCT!	¡EXTINTO!	EXTINTO!	ÉTEINT !	AUSGESTORBEN!
 dar_results	Generation {0}  •  Blobs eaten {1}  •  Size {2}	Generación {0}  •  Comidos {1}  •  Tamaño {2}	Geração {0}  •  Comidos {1}  •  Tamanho {2}	Génération {0}  •  Mangés {1}  •  Taille {2}	Generation {0}  •  Gefressen {1}  •  Größe {2}
-tut_dar1	Drag to swim. Eat food and GREEN blobs. Flee RED ones!	Arrastra para nadar. Come comida y blobs VERDES. ¡Huye de los ROJOS!	Arraste para nadar. Coma comida e blobs VERDES. Fuja dos VERMELHOS!	Glisse pour nager. Mange la nourriture et les blobs VERTS. Fuis les ROUGES !	Ziehen zum Schwimmen. Friss Futter und GRÜNE Blobs. Flieh vor ROTEN!
+tut_dar1	Drag to swim. Eat smaller blobs and avoid larger ones.	Arrastra para nadar. Come blobs pequeños y evita los grandes.	Arraste para nadar. Coma blobs menores e evite os maiores.	Glisse pour nager. Mange les petits blobs et évite les gros.	Zieh zum Schwimmen. Friss kleinere Blobs und meide größere.
 tut_dar2	Fill the growth bar before time runs out to EVOLVE!	¡Llena la barra antes de que acabe el tiempo para EVOLUCIONAR!	Encha a barra antes do tempo acabar para EVOLUIR!	Remplis la barre avant la fin du temps pour ÉVOLUER !	Füll den Balken rechtzeitig, um dich zu ENTWICKELN!
 gen_n	GENERATION {0}	GENERACIÓN {0}	GERAÇÃO {0}	GÉNÉRATION {0}	GENERATION {0}
 evolve	EVOLUTION!	¡EVOLUCIÓN!	EVOLUÇÃO!	ÉVOLUTION !	EVOLUTION!
@@ -74,8 +74,8 @@ mutd_camo	Hunters notice later. Stay still to hide.	Te ven tarde. Quédate quiet
 mut_magnet	Chemotaxis	Quimiotaxis	Quimiotaxia	Chimiotaxie	Chemotaxis
 mutd_magnet	Food drifts toward you	La comida se acerca	A comida vem até você	La nourriture vient à toi	Futter treibt zu dir
 tut_dar_swim	Drag to swim!	¡Arrastra para nadar!	Arraste para nadar!	Glisse pour nager !	Zieh zum Schwimmen!
-tut_dar_eat	Eat green blobs!	¡Come blobs verdes!	Coma blobs verdes!	Mange les blobs verts !	Friss grüne Blobs!
-tut_dar_avoid	Flee red blobs!	¡Huye de los blobs rojos!	Fuja dos blobs vermelhos!	Fuis les blobs rouges !	Flieh vor roten Blobs!
+tut_dar_eat	Eat smaller blobs	Come blobs más pequeños	Coma blobs menores	Mange les blobs plus petits	Friss kleinere Blobs
+tut_dar_avoid	Swim away from larger blobs	Aléjate de los blobs más grandes	Fuja dos blobs maiores	Évite les blobs plus gros	Meide größere Blobs
 tut_dar_grow	Fill bar to evolve!	¡Llena la barra para evolucionar!	Encha a barra para evoluir!	Remplis la barre pour évoluer !	Füll den Balken zur Entwicklung!
 tut_dar_mutate	Choose your next mutation!	¡Elige tu siguiente mutación!	Escolha sua próxima mutação!	Choisis ta prochaine mutation !	Wähle deine nächste Mutation!
 
@@ -85,7 +85,7 @@ eco_current	THE SLIPSTREAM	LA CORRIENTE	A CORRENTE	LE COURANT	DIE STRÖMUNG
 eco_hunters	THE AMBUSH GARDEN	EL JARDÍN DE EMBOSCADAS	O JARDIM DAS EMBOSCADAS	LE JARDIN DES EMBUSCADES	DER LAUER-GARTEN
 eco_shoal	THE GREAT MIGRATION	LA GRAN MIGRACIÓN	A GRANDE MIGRAÇÃO	LA GRANDE MIGRATION	DIE GROSSE WANDERUNG
 eco_refuge	TWILIGHT REFUGE	REFUGIO CREPUSCULAR	REFÚGIO CREPUSCULAR	REFUGE DU CRÉPUSCULE	ZUFLUCHT IM ZWIELICHT
-ecoh_nursery	Eat green. Flee red. Follow your curiosity.	Come verde. Huye del rojo. Explora.	Coma verde. Fuja do vermelho. Explore.	Mange vert. Fuis rouge. Explore.	Friss Grün. Flieh vor Rot. Erkunde.
+ecoh_nursery	Eat smaller blobs. Avoid larger ones.	Come blobs pequeños. Evita los más grandes.	Coma blobs menores. Evite os maiores.	Mange les petits blobs. Évite les plus gros.	Friss kleinere Blobs. Meide größere.
 ecoh_bloom	Rich feeding patches attract hungry neighbours.	Las zonas ricas atraen vecinos hambrientos.	Áreas fartas atraem vizinhos famintos.	Les zones riches attirent les voisins affamés.	Reiche Futterplätze locken hungrige Nachbarn.
 ecoh_current	Ride the current. Cross it to escape.	Sigue la corriente. Crúzala para huir.	Siga a corrente. Cruze para escapar.	Suis le courant. Traverse pour fuir.	Nutze die Strömung. Quere sie zur Flucht.
 ecoh_hunters	Amber hunters wind up, then strike straight.	Los cazadores ámbar avisan y atacan recto.	Caçadores âmbar avisam e atacam em linha.	Les chasseurs ambrés chargent en ligne droite.	Bernsteinjäger warnen, dann stoßen sie gerade zu.
@@ -106,3 +106,6 @@ eco_goal_refuge	Find and eat a golden ancient cyst	Busca y come un quiste dorado
 eco_stabilize	Survive while adapting: {0}s	Sobrevive mientras te adaptas: {0}s	Sobreviva enquanto se adapta: {0}s	Survis pendant ton adaptation : {0}s	Überlebe die Anpassung: {0}s
 dar_lineage_title	A NEW BRANCH OF LIFE	UNA NUEVA RAMA DE VIDA	UM NOVO RAMO DA VIDA	UNE NOUVELLE BRANCHE DE VIE	EIN NEUER ZWEIG DES LEBENS
 dar_lineage_detail	{0} adaptations. Breathe before the next habitat.	{0} adaptaciones. Respira antes del próximo hábitat.	{0} adaptações. Respire antes do próximo habitat.	{0} adaptations. Souffle avant le prochain habitat.	{0} Anpassungen. Ruhe dich vor dem nächsten Lebensraum aus.
+continue_benefit	Keep growth · at least 25 seconds · clear nearby threats	Conserva el tamaño · mínimo 25 segundos · despeja amenazas	Mantém o tamanho · ao menos 25 segundos · afasta ameaças	Garde ta taille · au moins 25 secondes · écarte les menaces	Größe bleibt · mindestens 25 Sekunden · nahe Gefahren weg
+loss_eaten	Eat smaller prey. Keep your distance from larger blobs.	Come presas más pequeñas. Aléjate de los blobs más grandes.	Coma presas menores. Fique longe dos blobs maiores.	Mange les petites proies. Garde tes distances avec les gros blobs.	Friss kleinere Beute. Halte Abstand zu größeren Blobs.
+loss_starved	The generation clock ran out. Grow, finish the habitat goal and survive the adaptation time.	Se agotó el reloj. Crece, cumple el objetivo del hábitat y sobrevive a la adaptación.	O relógio acabou. Cresça, complete a meta do habitat e sobreviva à adaptação.	Le chrono est écoulé. Grandis, termine l’objectif de l’habitat et survis à l’adaptation.	Die Zeit ist abgelaufen. Wachse, erfülle das Habitatziel und überlebe die Anpassungszeit.

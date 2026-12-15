@@ -3,8 +3,8 @@
  "title": "Spermville",
  "tagline": "Eat. Evolve. Survive.",
  "packageName": "com.BatGizmoGames.DarwinsBlobs",
- "versionName": "1.1.15",
- "versionCode": 19,
+ "versionName": "1.1.19",
+ "versionCode": 23,
  "fontResource": "BGFonts/Sniglet-ExtraBold",
  "colorBg": "#0B1A14",
  "colorPanel": "#13291F",
@@ -18,7 +18,7 @@
  "currencyName": "DNA",
  "bestLabel": "BEST",
  "ads": {
-  "useTestIds": false,
+  "useTestIds": true,
   "androidAppId": "ca-app-pub-8496907452551613~1489910018",
   "bannerId": "",
   "interstitialId": "ca-app-pub-8496907452551613/9902431709",
@@ -993,7 +993,7 @@
  ],
  "iconPath": "Assets/Textures/bg_icon.png",
  "fontBodyResource": "BGFonts/FiraSans-SemiBold",
- "production": true,
+ "production": false,
  "firebaseProjectId": "batgizmo-spermville",
  "privacyUrl": "https://batgizmo-spermville.web.app/privacy-policy/",
  "publisherUrl": "https://batgizmo-spermville.web.app"
