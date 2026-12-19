@@ -192,7 +192,7 @@ public partial class DarwinGame
         cystT = 0; food[CystIndex].gameObject.SetActive(false); bloomCollected++; cystThisGen = true;
         Grow(player, SpermvilleEcologyPlan.CystArea(Lv("metab"))); genT = Mathf.Min(genLen, genT + 7f);
         graceT = Mathf.Max(graceT, 2.4f); player.visual.Swallow(.85f);
-        if (seededEcology == null) { BGRun.Score += 60 * gen; BGRun.Add("cysts"); }
+        if (seededEcology == null) { Hatch(); BGRun.Score += 60 * gen; BGRun.Add("cysts"); }
         BGAudio.Synth("unlock", .55f, 1.3f);
         BGOverlay.I.Float(player.t.position, BGLoc.T("eco_cyst", "ANCIENT CYST  +7s"), new Color(1f, .85f, .3f), 48, cam);
     }

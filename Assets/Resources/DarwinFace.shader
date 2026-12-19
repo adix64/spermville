@@ -71,7 +71,7 @@ Shader "Darwin/LivingFace"
                         }
                         else
                         {
-                            p=center+float3(0,.009,0)+v.pos.xyz*float3(.425,.265,.455);
+                            p=center+float3(0,.016,0)+v.pos.xyz*float3(.425,.39,.455);
                             color=UNITY_ACCESS_INSTANCED_PROP(Face,_Color).rgb*.66;
                         }
                     }
@@ -79,12 +79,14 @@ Shader "Darwin/LivingFace"
                     p.z += (p.x-center.x)*tilt;
                 }
                 V o; o.world=TransformObjectToWorld(p); o.pos = TransformWorldToHClip(o.world); o.color = color;
-                o.normal=TransformObjectToWorldNormal(v.normal); o.lid=float2(type,v.pos.z); return o;
+                o.normal=TransformObjectToWorldNormal(v.normal);
+                // Local -Z points toward the tail. Clip before blink and eye tilt.
+                o.lid=float2(type,-v.pos.z); return o;
             }
             half4 frag(V i) : SV_Target
             {
                 // Only the upper cap is an eyelid; the rest exposes the large iris.
-                if(i.lid.x>2.5) clip(i.lid.y-.18);
+                if(i.lid.x>2.5) clip(i.lid.y-.115);
                 float3 n=normalize(i.normal), v=SafeNormalize(GetCameraPositionWS()-i.world);
                 float shine=pow(saturate(dot(n,normalize(v+float3(-.45,.8,.35)))),65)*.3;
                 return half4(i.color+shine,1);

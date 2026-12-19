@@ -300,6 +300,7 @@ public partial class DarwinGame : BGGame
     // ============================================================ FLOW
     public override void OnMenu()
     {
+        CloseReef();RetireHatchling();
         ClearSeededEcology();
         seededEcologySelection = null;
         worldEpoch++;
@@ -309,6 +310,7 @@ public partial class DarwinGame : BGGame
     }
     public override void StartRun()
     {
+        CloseReef();RetireHatchling();
         movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero);
         ecologyViewHeight = camH;
         worldEpoch++;
@@ -348,6 +350,13 @@ public partial class DarwinGame : BGGame
             : SpermvilleEcologyPlan.TargetSize(g));
         genLen = seededEcology == null ? BGRemote.F("darwin_gen_seconds", 70f) : 70f; genT = genLen; spikesLeft = Lv("spikes");
         BeginHabitat();
+        if(seededEcology==null)BeginReef();
+        if (hatchling && hatchling.gameObject.activeSelf)
+        {
+            hatchling.transform.position = player.t.position - player.t.forward * player.size;
+            hatchling.ResetMotion();
+            forageIndex = -1; forageRest = 1;
+        }
         if (seededEcology == null) BGRun.Max("generation", g);
         AnnounceGeneration(g);
         if (microcosm) microcosm.SetHabitat(seededEcology == null ? worldSeed : SeededVisualSeed, g, habitat);
@@ -358,8 +367,8 @@ public partial class DarwinGame : BGGame
         if (!BGShell.I) return;
         if (announcement) Destroy(announcement.gameObject);
         announcement = BGUI.Label(BGShell.I.Root, BGLoc.F("gen_n", "GENERATION {0}", g), 86, BGUI.Accent, TextAlignmentOptions.Center, true, "Generation announcement");
-        BGUI.Place(announcement.rectTransform, new Vector2(.5f, .64f), new Vector2(980, 150), Vector2.zero);
-        announcement.textWrappingMode = TextWrappingModes.NoWrap; announcement.enableAutoSizing = true; announcement.fontSizeMin = 34; announcement.fontSizeMax = 86; announcement.raycastTarget = false;
+        BGUI.Place(announcement.rectTransform, new Vector2(.5f, .235f), new Vector2(880, 108), Vector2.zero);
+        announcement.textWrappingMode = TextWrappingModes.NoWrap; announcement.enableAutoSizing = true; announcement.fontSizeMin = 34; announcement.fontSizeMax = 51; announcement.raycastTarget = false;
         var a = announcement;
         BGTween.Run(1.4f, k => { if (a) { a.color = new Color(BGUI.Accent.r, BGUI.Accent.g, BGUI.Accent.b, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.6f, 1f, k))); a.rectTransform.anchoredPosition = new Vector2(0, 45f * k); } }, Ease.Linear, () => { if (a) Destroy(a.gameObject); });
     }
@@ -367,6 +376,7 @@ public partial class DarwinGame : BGGame
     void ClearNear(float r) { foreach (var n in npcs) if (n.size > player.size && (n.t.position - player.t.position).magnitude < r * player.size) Respawn(n, false); }
     public override void CleanupRun()
     {
+        CloseReef();RetireHatchling();
         movementPointer.Clear(); fingerCamera.SetPointer(false, Vector2.zero);
         bool wasSeeded = seededEcology != null;
         ClearSeededEcology();
@@ -397,6 +407,7 @@ public partial class DarwinGame : BGGame
     {
         if (!BGShell.I) return;
         float dt = Time.deltaTime;
+        if(revealing){SwimPast(dt);return;}
         if (dying)
         {
             if (BGShell.I.Current != BGShell.State.Playing || dt <= 0) return;
@@ -448,6 +459,7 @@ public partial class DarwinGame : BGGame
 
     void TickFrame(float dt)
     {
+        if(revealing)return;
         bool live = playing && !choosing && BGShell.I.Current == BGShell.State.Playing;
         if (BGShell.I.Current == BGShell.State.Paused || BGShell.I.Current == BGShell.State.Recovery || choosing) return;
         if (live && seededEcology == null && lineageMilestonePending && TryLineageMilestone()) return;
@@ -466,9 +478,11 @@ public partial class DarwinGame : BGGame
         Tint(player, playerColor);
         if (dashT > 0) dashT -= dt; if (dashCd > 0) dashCd -= dt;
         if (dashBtn) dashBtn.gameObject.SetActive(live && Lv("dash") > 0);
+        if(live && seededEcology==null)TickReef(dt);
         TickCreatures(dt, live);
         SolveContacts();
         if (dying) return;
+        if (live && seededEcology == null && hatchling && hatchling.gameObject.activeSelf) SwimHatchling(dt);
         // food
         float mag = Lv("magnet");
         for (int i = 0; i < food.Count; i++)
@@ -517,7 +531,19 @@ public partial class DarwinGame : BGGame
     {
         // Camera follows rendered frames, independent of fixed ecology catch-up.
         // Preserve the original growth zoom and all ecology positions/timing.
+        if(revealing)return;
         float h = GrowthViewHeight;
+        if(reef && reef.gameObject.activeSelf && playing)
+        {
+            if(BGSettings.ReducedMotion || LearningFirstGeneration)cam.transform.rotation=above;
+            else
+            {
+                float sweep=Mathf.Clamp(player.vel.x/BaseSpeed(player.size),-1,1);
+                var desired=above*Quaternion.Euler(0,0,-sweep*4);
+                cam.transform.rotation=Quaternion.Slerp(cam.transform.rotation,desired,1-Mathf.Exp(-Time.deltaTime*4));
+                h+=(h-player.t.position.y)*(.24f*Mathf.Sin(tide*Mathf.PI)+.055f*Mathf.Sin(genAge*1.52f));
+            }
+        }
         fingerCamera.BaseOffset = new Vector3(0, h - player.t.position.y, 0);
         fingerCamera.BodyRadius = player.size * 1.15f;
         fingerCamera.MotionAllowed = Time.timeScale > 0 && !choosing && BGShell.I && !BGShell.I.AnyModal &&
@@ -683,6 +709,83 @@ public partial class DarwinGame : BGGame
         meal.visual.State(Vector3.zero, meal.biteSize, meal == player ? Color.white : RelativeColor(meal.size / player.size));
         eater.visual.Swallow();
     }
+    // A cyst hatches a small forager. It brings actual nutrients within reach,
+    // leaving ingestion, growth, missions and the bloom objective on the normal path.
+    DarwinBlobVisual hatchling;
+    int forageIndex = -1, hatchStage;
+    float forageRest, hatchHint;
+    bool returning;
+    void RetireHatchling()
+    {
+        if (hatchling) hatchling.gameObject.SetActive(false);
+        forageIndex = -1; hatchStage = 0; hatchHint = 0; returning = false;
+    }
+    void Hatch()
+    {
+        if (!hatchling)
+        {
+            var root = new GameObject("Cyst hatchling").transform;
+            root.SetParent(transform,false);
+            var body = new GameObject("PlayerMesh",typeof(MeshFilter),typeof(MeshRenderer));
+            body.transform.SetParent(root,false);
+            hatchling = DarwinBlobVisual.Attach(root,495);
+        }
+        if (hatchStage == 0)
+        {
+            hatchling.transform.position = player.t.position;
+            hatchling.transform.localScale = Vector3.one * .12f;
+            hatchling.gameObject.SetActive(true);
+            hatchling.ResetMotion(); forageRest = .8f; hatchHint = 4f;
+        }
+        hatchStage = Mathf.Min(3,hatchStage+1);
+        hatchling.Swallow(.7f);
+    }
+    void SwimHatchling(float dt)
+    {
+        var pet = hatchling.transform;
+        var origin = player.t.position;
+        float reach = (2.5f + .55f*hatchStage)*player.size;
+        float size = (.32f + .055f*hatchStage)*player.size;
+        pet.localScale = Vector3.Lerp(pet.localScale,Vector3.one*size,1-Mathf.Exp(-dt*5));
+        forageRest -= dt; hatchHint = Mathf.Max(0, hatchHint - dt);
+        if (forageIndex < 0 && forageRest <= 0)
+        {
+            float best = reach*reach;
+            for (int i=0;i<CystIndex;i++)
+            {
+                if (!food[i].gameObject.activeSelf) continue;
+                float d = (origin-food[i].position).sqrMagnitude;
+                if (d < best && d > player.size*player.size) { best=d; forageIndex=i; }
+            }
+            returning = false; forageRest = .32f;
+        }
+        if (forageIndex >= 0)
+        {
+            var target = food[forageIndex];
+            // A nutrient already eaten, recycled, or swept away belongs to the world again.
+            if (!target.gameObject.activeSelf || (origin-target.position).sqrMagnitude > reach*reach ||
+                (returning && (target.position-pet.position).sqrMagnitude > size*size))
+            { forageIndex = -1; forageRest = returning ? 2f : .25f; }
+            else if (!returning && (target.position-pet.position).sqrMagnitude < size*size*.6f)
+            { returning = true; hatchling.Swallow(.4f); }
+        }
+        Vector3 escort = origin + (player.t.right * (1.1f+.24f*Mathf.Sin(genAge*2)) - player.t.forward*.6f)*player.size;
+        var goal = forageIndex < 0 ? escort : returning ? origin : food[forageIndex].position;
+        var delta = goal-pet.position;
+        float speed = BaseSpeed(player.size)*1.6f + Mathf.Max(0,delta.magnitude-reach)*4;
+        var velocity = Vector3.ClampMagnitude(delta*9,speed);
+        pet.position += velocity*dt;
+        if (velocity.sqrMagnitude > .02f) pet.rotation = Quaternion.Slerp(pet.rotation,Quaternion.LookRotation(velocity),1-Mathf.Exp(-dt*13));
+        if (returning && forageIndex >= 0)
+        {
+            food[forageIndex].position = pet.position + delta.normalized*size*.6f;
+            if ((pet.position-origin).sqrMagnitude < player.size*player.size*.5f)
+            { forageIndex = -1; forageRest = 2.5f; }
+        }
+        hatchling.LookAt(goal);
+        hatchling.State(velocity,size,Color.Lerp(new Color(1,.65f,.08f),new Color(.2f,1,.85f),(hatchStage-1)*.5f));
+    }
+
     void UpdateSwallow(B meal, float dt)
     {
         meal.biteAge += dt;
@@ -809,12 +912,18 @@ public partial class DarwinGame : BGGame
         // Log gen1 eaten count for difficulty tracking
         if (gen == 1) { gen1EatenAtEnd = eaten; Debug.Log("BG_RESULT darwin_gen1_eaten=" + gen1EatenAtEnd); }
         playing = false; player.alive = false;
+        if(reef && reef.gameObject.activeSelf)
+        {
+            reef.Retract();
+            if(haloSr)haloSr.color=Color.clear;
+        }
         BGAudio.Synth(why == "eaten" ? "squish" : "fail", 1f, 0.7f); BGAudio.Synth("gameover", 0.6f); BGHaptics.Fail(); BGJuice.Shake(0.5f); BGJuice.HitStop(0.12f);
         BGOverlay.Flash(new Color(1, 0.2f, 0.2f, 0.4f));
         BGOverlay.I.Float(player.t.position, why == "eaten" ? BGLoc.T("eaten", "EATEN!") : BGLoc.T("starved", "STARVED!"), BGUI.Danger, 100, cam);
         if (flow != null) flow.HideHand();
         deathReason = why; deathSettle = .16f;
         dying = why == "eaten" && player.swallowedBy != null;
+        if(Dive(false)){dying=true;return;}
         if (!dying) FinishDeath();
     }
 
@@ -884,7 +993,7 @@ public partial class DarwinGame : BGGame
         BGAudio.Synth("unlock", 0.8f);
         if (cardLayer) Destroy(cardLayer.gameObject);
         choosing = false; Time.timeScale = 1;
-        AdvanceGeneration();
+        if(!Dive(true))AdvanceGeneration();
     }
     void AdvanceGeneration()
     {
@@ -953,7 +1062,13 @@ public partial class DarwinGame : BGGame
         if (cachedScore != BGRun.Score) { cachedScore = BGRun.Score; scoreT.text = BGUI.Num(cachedScore); }
         if (cachedCoins != BGRun.Coins) { cachedCoins = BGRun.Coins; coinsT.text = cachedCoins.ToString(); }
         if (habitatLabel) habitatLabel.text = HabitatName(habitat);
-        if (ecologyLabel) ecologyLabel.text = genAge < 4f ? HabitatHint(habitat) : ObjectiveText();
+        if (ecologyLabel)
+        {
+            string goal = genAge < 4f ? HabitatHint(habitat) : ObjectiveText();
+            if (hatchHint > 0) goal += "\n" + BGLoc.T("hatchling_fetch", "Your hatchling brings you nearby food.");
+            else if (returning && forageIndex >= 0) goal += "\n" + BGLoc.T("hatchling_return", "Hatchling bringing food");
+            ecologyLabel.text = goal;
+        }
         if (dashBtn) dashBtn.interactable = dashCd <= 0 && !choosing;
     }
 

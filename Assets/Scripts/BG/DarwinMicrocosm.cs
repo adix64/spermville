@@ -125,6 +125,9 @@ public sealed class DarwinMicrocosm : MonoBehaviour
         float depth = playerRef.position.y - 3.2f;
         float halfHeight = cameraRef.orthographic ? cameraRef.orthographicSize : Mathf.Max(2, cameraRef.transform.position.y - depth) * Mathf.Tan(cameraRef.fieldOfView * Mathf.Deg2Rad * .5f);
         float span = halfHeight * Mathf.Max(1, cameraRef.aspect) * 2.16f;
+        // Cover the corners when the camera rolls and dips for an adaptation.
+        if(Mathf.Abs(cameraRef.transform.forward.y)<.9999f)span*=3.4f;
+        else if(Mathf.Abs(cameraRef.transform.right.z)>.02f)span*=1.13f;
         field.position = new Vector3(cameraRef.transform.position.x, depth, cameraRef.transform.position.z);
         field.localScale = new Vector3(span, 1, span);
         // Keep spatial frequencies stable as the organism/camera grows. Modulo origins keep

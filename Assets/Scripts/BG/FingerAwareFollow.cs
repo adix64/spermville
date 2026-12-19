@@ -270,7 +270,7 @@ public sealed class FingerAwareFollow : MonoBehaviour
 sealed class FingerAwareFollowSafety : MonoBehaviour
 {
     internal FingerAwareFollow Owner;
-    void LateUpdate() { if (Owner) Owner.EnforceAfterShake(); }
+    void LateUpdate() { if (Owner && Owner.enabled) Owner.EnforceAfterShake(); }
 }
 
 /// First accepted movement contact retains ownership until release/cancel. UI
