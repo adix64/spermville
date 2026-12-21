@@ -59,3 +59,5 @@ __pycache__/
 # Preserve tracked original keys; keep new signing material out of Git.
 *.keystore
 *.jks
+
+*.apk
